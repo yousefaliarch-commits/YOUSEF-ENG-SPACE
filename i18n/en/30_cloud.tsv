@@ -56,7 +56,7 @@ d300eef6	Members by role
 d7c45d22	Report accepted
 428e0556	Warning: «{0}»
 6bc1adae	Permanent suspension
-60981af2	Suspended {0} days
+60981af2	Suspended {0} {0|day|days}
 fa048f5e	Permission: {0}
 c6adc9c7	We sent a confirmation link to your e-mail — open it, then sign in
 c204da41	We sent a password reset link to

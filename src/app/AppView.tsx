@@ -96,9 +96,16 @@ export function parseHash() {
   else if (PLAIN_TYPES.includes(parts[1])) stack = [{ type: parts[1] }];
   // a link to a tool, a document, a checklist or the CV review sits on the Tools tab: «back» lands there, and on a desktop the
   // left pane shows it beside the open screen
+  // a calculator opens as a sheet over the Tools tab, never as a document list: #app/tool/net must show the calculator
+  let sheetTool: string | null = null;
+  if (stack.length && stack[0].type === "tool" && toolById(stack[0].id)?.surface === "sheet") {
+    sheetTool = toolById(stack[0].id)!.id;
+    stack = [];
+    tab = "tools";
+  }
   if (stack.length && TOOLS_TAB_TYPES.includes(stack[0].type)) tab = "tools";
   else if (parts[1] === "companies") { tab = "market"; market = "companies"; } else if (parts[1] === "salaries") { tab = "market"; market = "salaries"; }
-  return { view, tab, stack, market, skipOnboarding: parts[1] != null, section: view === "admin" ? parts[1] || null : null };
+  return { view, tab, stack, market, sheetTool, skipOnboarding: parts[1] != null, section: view === "admin" ? parts[1] || null : null };
 }
 
 export const isWorker = (p?: any) => !isCompanyRole(p.role);
@@ -294,6 +301,12 @@ export function AppView({ onAdmin = null, init, theme, setTheme, mode, lang = "a
   useEffect(() => { if (!persona && !embed && init.stack.length === 1 && init.stack[0].id && SHAREABLE.includes(init.stack[0].type)) setPendingOpen(init.stack[0]); }, []);
   // the listener lives for the whole session, so it reads the latest app (the first render's setTab thought its tab was still current)
   const appNow = useRef<any>(null);
+  // a calculator link (#app/tool/<sheet tool>) opens through the same gate as a tap on the tool
+  useEffect(() => {
+    if (!persona || embed || !init.sheetTool) return;
+    const a = appNow.current;
+    if (a) a.openTool(init.sheetTool);
+  }, [!!persona]);
   useEffect(() => { if (!persona || embed) return; const go = () => { const o = takePendingOpen(); if (!o) return; const a = appNow.current; if (o.nid) a.markRead(o.nid); if (o.tab) a.setTab(o.tab); else a.push({ type: o.type, id: o.id }); if (o.update) requestUpdate(); }; go(); window.addEventListener("engspace:open", go); return () => window.removeEventListener("engspace:open", go); }, [!!persona]);
   // An auth link finished (web: on load; app: the native URL handler): a reset link opens «new password»; otherwise a server
   // session without a member on this device (e-mail just confirmed, storage cleared) signs the member in.
@@ -562,7 +575,7 @@ export function AppView({ onAdmin = null, init, theme, setTheme, mode, lang = "a
       const id = "uj" + Date.now(); const job: any = { id, when: "الآن", mine: true, co: profile.companyId || "orascom", coName: profile.companyName, ...j }; setJobs((js) => [job, ...js]); addPts(5);
       setJobStats((st) => ({ ...st, [id]: { views: 0, contacts: 0 } })); setProfile((p) => ({ ...p, contributed: true })); setContributed(true);
       const reach = reachFor(job); const e = estimateFor(job); setMsg(`نُشرت — وصل إشعار فوري إلى ${fmt(reach.exact)} عضوًا مطابقًا`);
-      later(() => { notify({ kind: "job", title: "إعلانك يعمل", body: `«${job.title}»: ${fmt(reach.exact)} إشعار فوري للمطابقين تمامًا · النطاق المعروض ${fmt(e.lo)}–${fmt(e.hi)} ج.م.`, target: { type: "job", id } }); }, 1200);
+      later(() => { notify({ kind: "job", title: "إعلانك يعمل", body: `«${job.title}»: ${fmt(reach.exact)} إشعار فوري للمطابقين تمامًا · النطاق المعروض ${fmt(e.lo)}–${fmt(e.hi)} ج.م صافي.`, target: { type: "job", id } }); }, 1200);
       later(() => { setJobStats((st) => ({ ...st, [id]: { views: 37, contacts: 3 } })); notify({ kind: "contact", title: "أول من فتحوا بيانات التواصل", body: `3 مهندسين مطابقين تمامًا فتحوا بريدك وهاتفك في «${job.title}» — راقب صندوق بريدك.`, target: { type: "job", id } }); pushNative("EngSpace", "أول تواصل على إعلانك"); }, 9000);
       return id;
     },

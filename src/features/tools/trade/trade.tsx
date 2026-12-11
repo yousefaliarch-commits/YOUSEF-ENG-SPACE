@@ -19,6 +19,8 @@ import type { ToolDoc } from "../../../data/tool-docs";
 import { Advanced, Card, Grid2, Note, NumField, Pick, ResultHero, RowCards, Rows, TextField } from "../../../ui/kit";
 import type { ToolModule } from "../module";
 import { buildSpec } from "../spec";
+import { BrickWall, Construction, Fence, Grid3x3, PaintBucket, PaintRoller, Paintbrush, PanelsTopLeft, Ruler, TrendingDown, Wrench, Zap } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 type Mode = "batch" | "masonry" | "plaster" | "tiles" | "paint" | "formwork" | "bars" | "falls" | "electric" | "plumbing" | "drywall" | "steel";
 type Field = { k: string; label: string; unit?: string; def: string; pick?: [string, string][]; int?: boolean; adv?: boolean; hint?: string };
@@ -31,9 +33,9 @@ const ND = (v: string | undefined, d: number) => (String(v ?? "").trim() ? numIn
 const BAG: Field = { k: "bag", label: "وزن الشكارة", unit: "kg", def: "50", adv: true };
 const f2 = (x: number, d = 2) => fmtNum(x, d);
 
-const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v: Record<string, string>, calib: { bucketL: number }) => Out }[] = [
+const MODES: { id: Mode; name: string; icon: LucideIcon; fields: Field[]; calc: (v: Record<string, string>, calib: { bucketL: number }) => Out }[] = [
   {
-    id: "batch", name: "خلطة الشكارة", emoji: "🪣",
+    id: "batch", name: "خلطة الشكارة", icon: PaintBucket,
     fields: [{ k: "c", label: "أسمنت لكل م³", unit: "kg", def: "350" }, { k: "s", label: "رمل لكل م³", unit: "m³", def: "0.4" }, { k: "g", label: "زلط لكل م³", unit: "m³", def: "0.8" }, { k: "wc", label: "نسبة الماء/الأسمنت", def: "0.5" }, { k: "bags", label: "عدد الشكاير", def: "1", int: true }, BAG],
     calc: (v, cal) => {
       const b = tradeBagBatch({ bagKg: ND(v.bag, 50), cementKgM3: N(v.c), sandM3: N(v.s), gravelM3: N(v.g), wc: N(v.wc) }, cal.bucketL);
@@ -47,7 +49,7 @@ const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v:
     },
   },
   {
-    id: "masonry", name: "المباني", emoji: "🧱",
+    id: "masonry", name: "المباني", icon: BrickWall,
     fields: [
       { k: "unit", label: "نوع الطوب", def: "red", pick: UNIT_PRESETS.map((u) => [u.id, u.name]) },
       { k: "leaves", label: "سمك الحائط", def: "0.5", pick: [["0.5", "نصف طوبة"], ["1", "طوبة"], ["1.5", "طوبة ونص"], ["2", "طوبتين"]] },
@@ -73,7 +75,7 @@ const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v:
     },
   },
   {
-    id: "plaster", name: "البياض", emoji: "🧰",
+    id: "plaster", name: "البياض", icon: PaintRoller,
     fields: [{ k: "area", label: "المساحة الصافية", unit: "m²", def: "" }, { k: "preset", label: "النوع", def: "internal", pick: Object.entries(PLASTER_PRESETS).map(([k, x]) => [k, x.name]) }, { k: "waste", label: "الهالك", unit: "%", def: "20" },
       { k: "t", label: "سمك البطانة", unit: "mm", def: "", adv: true, hint: "فارغ = حسب النوع (20 داخلي · 25 خارجي)" },
       { k: "c", label: "أسمنت البطانة لكل م³ رمل", unit: "kg", def: "", adv: true, hint: "فارغ = 300" }, BAG],
@@ -90,7 +92,7 @@ const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v:
     },
   },
   {
-    id: "tiles", name: "البلاط والترويب", emoji: "🔲",
+    id: "tiles", name: "البلاط والترويب", icon: Grid3x3,
     fields: [{ k: "area", label: "المساحة", unit: "m²", def: "" }, { k: "a", label: "طول البلاطة", unit: "mm", def: "600" }, { k: "b", label: "عرض البلاطة", unit: "mm", def: "600" }, { k: "j", label: "العراميس", unit: "mm", def: "2" }, { k: "w", label: "الهالك", unit: "%", def: "10" }, { k: "box", label: "م² في الكرتونة", unit: "m²", def: "1.44" },
       { k: "depth", label: "عمق العرموس (سمك البلاطة)", unit: "mm", def: "9", adv: true }, { k: "gw", label: "هالك الترويب", unit: "%", def: "10", adv: true }],
     calc: (v) => {
@@ -103,7 +105,7 @@ const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v:
     },
   },
   {
-    id: "paint", name: "الدهانات", emoji: "🎨",
+    id: "paint", name: "الدهانات", icon: Paintbrush,
     fields: [{ k: "l", label: "طول الغرفة", unit: "m", def: "" }, { k: "w", label: "عرض الغرفة", unit: "m", def: "" }, { k: "h", label: "الارتفاع", unit: "m", def: "3" }, { k: "open", label: "الفتحات", unit: "m²", def: "0" }, { k: "ceil", label: "السقف", def: "yes", pick: [["yes", "مع السقف"], ["no", "بدون"]] }, { k: "coats", label: "عدد الأوجه", def: "2", int: true }, { k: "spread", label: "الفرد من نشرة المنتج", unit: "m²/L", def: "10" }, { k: "pack", label: "العبوة", unit: "L", def: "3.6" },
       { k: "pw", label: "الهالك", unit: "%", def: "10", adv: true }, { k: "prac", label: "معامل الفرد العملي", def: "1", adv: true, hint: "1 = فرد النشرة · 0.8 لسطح خشن أو ماصّ" }],
     calc: (v) => {
@@ -118,7 +120,7 @@ const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v:
     },
   },
   {
-    id: "formwork", name: "خشب الشدة", emoji: "🪵",
+    id: "formwork", name: "خشب الشدة", icon: Fence,
     fields: [{ k: "kind", label: "العنصر", def: "column", pick: [["column", "أعمدة"], ["beam", "كمرات"], ["slab", "بلاطة"], ["wall", "حوائط"]] }, { k: "a", label: "البعد الأول (أو الطول)", unit: "m", def: "" }, { k: "b", label: "البعد الثاني (أو العرض)", unit: "m", def: "" }, { k: "h", label: "الارتفاع / الساقط", unit: "m", def: "" }, { k: "n", label: "العدد", def: "1", int: true }, { k: "w", label: "الهالك", unit: "%", def: "10" },
       { k: "sl", label: "طول اللوح", unit: "m", def: "2.44", adv: true }, { k: "sw", label: "عرض اللوح", unit: "m", def: "1.22", adv: true }],
     calc: (v) => {
@@ -130,7 +132,7 @@ const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v:
     },
   },
   {
-    id: "bars", name: "تقسيط الحديد", emoji: "📏",
+    id: "bars", name: "تقسيط الحديد", icon: Ruler,
     fields: [{ k: "clear", label: "الطول الصافي", unit: "m", def: "" }, { k: "s", label: "المسافة بين الأسياخ", unit: "mm", def: "150" }, { k: "d", label: "القطر", def: "12", pick: BBS_DIAMETERS.slice(0, 9).map((d) => [String(d), `Ø${d}`]) }, { k: "other", label: "طول السيخ في الاتجاه الآخر", unit: "m", def: "" }, { k: "cover", label: "الغطاء عند الطرف", unit: "mm", def: "25" }],
     calc: (v) => {
       const b = tradeBarSpacing({ clearM: N(v.clear), coverMm: N(v.cover), spacingMm: N(v.s), d: N(v.d), otherLenM: N(v.other) });
@@ -143,7 +145,7 @@ const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v:
     },
   },
   {
-    id: "falls", name: "الميول", emoji: "📐",
+    id: "falls", name: "الميول", icon: TrendingDown,
     fields: [{ k: "slope", label: "الميل", unit: "%", def: "1" }, { k: "run", label: "المسافة", unit: "m", def: "" }, { k: "min", label: "أقل سمك عند الصفاية", unit: "mm", def: "30" }, { k: "area", label: "المساحة (للحجم)", unit: "m²", def: "" }],
     calc: (v) => {
       const f = tradeFalls({ slopePct: N(v.slope), runM: N(v.run), minMm: N(v.min), areaM2: N(v.area) || undefined });
@@ -151,7 +153,7 @@ const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v:
     },
   },
   {
-    id: "electric", name: "الكهربائي", emoji: "💡",
+    id: "electric", name: "الكهربائي", icon: Zap,
     fields: [{ k: "rooms", label: "عدد الغرف", def: "", int: true }, { k: "pts", label: "مخارج لكل غرفة", def: "8", int: true }, { k: "runs", label: "مجموع أطوال المسارات", unit: "m", def: "" },
       { k: "extra", label: "زيادة الأطوال (وصلات وهالك)", unit: "%", def: "10", adv: true }],
     calc: (v) => {
@@ -160,7 +162,7 @@ const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v:
     },
   },
   {
-    id: "plumbing", name: "السباك", emoji: "🔧",
+    id: "plumbing", name: "السباك", icon: Wrench,
     fields: [{ k: "runs", label: "أطوال المسارات (افصل بـ +)", def: "" }, { k: "len", label: "طول الماسورة", unit: "m", def: "4" },
       { k: "per", label: "قطعة أو وصلة لكل", unit: "m", def: "1.5", adv: true }],
     calc: (v) => {
@@ -171,7 +173,7 @@ const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v:
     },
   },
   {
-    id: "drywall", name: "الجبس بورد", emoji: "🧱",
+    id: "drywall", name: "الجبس بورد", icon: PanelsTopLeft,
     fields: [{ k: "L", label: "طول القاطوع", unit: "m", def: "" }, { k: "H", label: "الارتفاع", unit: "m", def: "" }, { k: "sides", label: "الأوجه", def: "2", pick: [["2", "وجهين"], ["1", "وجه"]] }, { k: "w", label: "الهالك", unit: "%", def: "10" },
       { k: "layers", label: "طبقات الألواح لكل وجه", def: "1", int: true, adv: true }, { k: "stud", label: "المسافة بين القوائم", unit: "cm", def: "60", adv: true }],
     calc: (v) => {
@@ -181,7 +183,7 @@ const MODES: { id: Mode; name: string; emoji: string; fields: Field[]; calc: (v:
     },
   },
   {
-    id: "steel", name: "حديد الهياكل", emoji: "🏗️",
+    id: "steel", name: "حديد الهياكل", icon: Construction,
     fields: [{ k: "sec", label: "القطاع", def: "IPE 200", pick: Object.keys(STEEL_SECTIONS).map((k) => [k, k]) }, { k: "len", label: "الطول", unit: "m", def: "" }, { k: "n", label: "العدد", def: "1", int: true }],
     calc: (v) => {
       const s = tradeSteel({ section: v.sec, lengthM: N(v.len), n: N(v.n) });
@@ -216,7 +218,7 @@ function Editor({ body: b, set, ctx }: { body: Body; set: (b: Body) => void; ctx
         {MODES.map((x) => (
           <button key={x.id} type="button" aria-pressed={x.id === m.id} onClick={() => put({ mode: x.id })}
             className={`press min-h-20 p-2 rounded-2xl border text-center ${x.id === m.id ? "bg-wash border-accent/40" : "bg-surface border-line"}`}>
-            <span className="block text-[26px] leading-none" aria-hidden="true">{x.emoji}</span>
+            <x.icon size={24} strokeWidth={1.75} className="block mx-auto text-accent" aria-hidden="true" />
             <span className="block mt-1.5 text-[12px] leading-tight">{x.name}</span>
           </button>
         ))}

@@ -28,6 +28,7 @@ import { TOOL_ICONS } from "./icons";
 import { TOOL_MODULES, type ToolModule } from "./module";
 import { REGISTER_OF, RegisterView } from "./register";
 import { DocSettings, IssueDialog } from "./doc-settings";
+import { tr } from "../../i18n/i18n";
 import { SaveAsTemplate, TemplateShelf } from "./templates";
 import { DOCNO_DEFAULT, DOCNO_PRESETS, applyDocControls, controlsForHash, defaultSign, docNoPatternProblem, formatDocNo, nextRev, withRevision } from "../../data/doc-controls";
 import { SIGN_LABEL, nextDocNo, projectFor, snapOf } from "./spec";
@@ -340,7 +341,7 @@ export function ToolDocScreen({ app, id }: { app: any; id: string }) {
       if (docId === "new") {
         const body = mod.blank();
         const d: ToolDoc = {
-          id: newDocId(), kind, v: mod.v, at: 0, createdAt: Date.now(), projectId: app.activeProject || null, title: mod.defaultTitle(body),
+          id: newDocId(), kind, v: mod.v, at: 0, createdAt: Date.now(), projectId: app.activeProject || null, title: tr(mod.defaultTitle(body)),
           dateIso: today(), docNo: null, rev: "00", status: "draft", profile: mod.profile, body, photos: {}, log: [],
         };
         if (live) setDoc(d);

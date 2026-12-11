@@ -154,7 +154,7 @@ export function Sheet({ title, onClose, children, tall = false }: any) {
   const onUp = () => { const d = drag.current; drag.current = null; const el = panel.current; if (!d || !el) return; const v = d.dy / Math.max(1, performance.now() - d.t); if (d.dy > 110 || (d.dy > 30 && v > 0.6)) { el.style.transition = "transform .22s cubic-bezier(.4,0,1,1)"; el.style.transform = "translateY(105%)"; leaving.current = true; setTimeout(() => { if (alive.current) onClose(); }, 210); } else { el.style.transition = "transform .42s cubic-bezier(.22,1.2,.36,1)"; el.style.transform = ""; } };
   return (
     <div className="sheet-host absolute inset-0 z-20 flex flex-col justify-end" role="dialog" aria-modal="true" aria-label={title}>
-      <button ref={scrim} type="button" aria-label="إغلاق" onClick={dismiss} className="scrim-in absolute inset-0 bg-scrim/50 backdrop-blur-sm" />
+      <button ref={scrim} type="button" aria-label="إغلاق" onClick={dismiss} className="scrim-in absolute inset-0 bg-scrim/55" />
       <div ref={panel} tabIndex={-1} className={`sheet relative focus:outline-none ${tall ? "sheet-tall h-[92%]" : "max-h-[90%]"} flex flex-col ${corner} bg-surface border-t border-line-2 shadow-float`}>
         <div className="sheet-grab px-5 pt-3" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}><span aria-hidden="true" className={`block mx-auto rounded-full bg-track mb-3 ${pf === "ios" ? "w-9 h-[5px]" : "w-8 h-1"}`} />
           <div className="flex items-center justify-between gap-3 mb-3"><h3 className="text-[18px] font-medium leading-snug">{title}</h3><RoundButton label="إغلاق" onClick={dismiss} className="w-9 h-9 -me-2 shrink-0"><X size={18} /></RoundButton></div></div>

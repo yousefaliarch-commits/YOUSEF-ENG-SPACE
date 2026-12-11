@@ -10,10 +10,13 @@ const DIGITS = "0-9" + ch(0x660) + "-" + ch(0x669) + ch(0x6f0) + "-" + ch(0x6f9)
 const SEP = ".,:/\\-" + ch(0x66b, 0x66c, 0x2013);                                      // . , : / - ٫ ٬ –
 const NUM = new RegExp(`([${DIGITS}]+(?:[${SEP}][${DIGITS}]+)*%?)`, "g");
 
+// a range or a figure never breaks at its dash or comma: «4–5» must not end one line with «–4»
+const NOWRAP = { whiteSpace: "nowrap" } as const;
+
 export function bidi(text: any): any {
   if (typeof text !== "string" || !text) return text;
   const parts = text.split(NUM);
   if (parts.length === 1) return text;
   // odd indexes are the numbers split() captured
-  return parts.map((s, i) => (i % 2 ? <bdi key={i} dir="ltr">{s}</bdi> : s ? <Fragment key={i}>{s}</Fragment> : null));
+  return parts.map((s, i) => (i % 2 ? <bdi key={i} dir="ltr" style={NOWRAP}>{s}</bdi> : s ? <Fragment key={i}>{s}</Fragment> : null));
 }

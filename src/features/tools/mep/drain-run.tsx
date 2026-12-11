@@ -59,7 +59,7 @@ function Editor({ body: b, set, ctx }: { body: Body; set: (b: Body) => void; ctx
           render={(x, s, i) => (
             <>
               <Grid2>
-                <TextField label="الغرفة" dir="ltr" value={x.mh} onChange={(v) => s({ ...x, mh: v })} />
+                <TextField label="غرفة التفتيش" dir="ltr" value={x.mh} onChange={(v) => s({ ...x, mh: v })} />
                 <NumField label="الطول من السابقة" unit="m" value={x.len} onChange={(v) => s({ ...x, len: v })} />
                 <NumField label="منسوب الأرض" unit="m" value={x.gl} onChange={(v) => s({ ...x, gl: v })} />
                 <NumField label="القطر DN" unit="mm" value={x.dn} onChange={(v) => s({ ...x, dn: v })} />

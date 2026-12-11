@@ -7,12 +7,13 @@ import { NOTIF_CATEGORIES, notifCategory, openTarget } from "../domain/notificat
 import { Empty } from "./chrome";
 import { requestUpdate } from "../native/updater";
 import { FilterChip } from "./primitives";
+import { bidi } from "./bidi";
 
 // The notification center: unread counters, mark read (one, or a whole category), filter by الوظائف / المجتمع / الدعم / النظام
 export function NotificationsBody({ app }: any) {
   const icons: any = { reply: MessageCircle, mention: AtSign, job: Briefcase, match: Sparkles, saved: Bookmark, company: Building2, privacy: ShieldCheck, reaction: Lightbulb, ama: Sparkles, data: FileCheck, message: Send, team: ShieldCheck, support: LifeBuoy, salary: Wallet, inflation: TrendingUp, test: BellRing, contact: Mail, mod: ShieldAlert, report: Flag, verify: IdCard, update: Rocket };
   // a notice may carry its own English (n.en) — then it is shown as written, in the interface language
-  const en = (n?: any) => app.lang === "en" && !!n.en; const title = (n?: any) => (en(n) ? <span translate="no">{n.en.title}</span> : n.title); const body = (n?: any) => (en(n) ? <span translate="no">{n.en.body}</span> : app.moneyNote(n.body));
+  const en = (n?: any) => app.lang === "en" && !!n.en; const title = (n?: any) => (en(n) ? <span translate="no">{n.en.title}</span> : bidi(n.title)); const body = (n?: any) => (en(n) ? <span translate="no">{n.en.body}</span> : bidi(app.moneyNote(n.body)));
   const [onlyUnread, setOnlyUnread] = useState(false); const [cat, setCat] = useState<any>("all");
   const catOf = (n?: any) => n.category || notifCategory(n.kind);
   const unreadIn = (c?: any) => app.notifs.filter((n) => !n.read && (c === "all" || catOf(n) === c)).length;

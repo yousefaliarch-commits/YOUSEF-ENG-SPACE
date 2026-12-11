@@ -16,9 +16,15 @@ import { round500 } from "../../lib/helpers";
 import { Field, Result } from "../../ui/chrome";
 import { FilterChip, Num, Primary, Secondary } from "../../ui/primitives";
 import { fmt } from "../../ui/theme";
+import { uiLocale } from "../../i18n/i18n";
 
-const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
-export const monthLabel = (m?: string) => { if (!m) return "—"; const [y, mo] = m.split("-").map(Number); return `${MONTHS[mo - 1]} ${y}`; };
+// «2025-09» → «سبتمبر 2025» / "September 2025": the month name follows the interface language
+export const monthLabel = (m?: string) => {
+  if (!m) return "—";
+  const [y, mo] = m.split("-").map(Number);
+  if (!y || !mo) return "—";
+  return new Intl.DateTimeFormat(uiLocale(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, mo - 1, 1)));
+};
 const pct = (x: number, d = 1) => `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(d)}%`;
 export const KINDS = [["annual", "زيادة سنوية"], ["promotion", "ترقية"], ["switch", "تغيير شركة"]] as const;
 // the demo's market raise (modeled from the platform's reference model, labelled as such); the live platform uses reports
@@ -64,7 +70,7 @@ export function RaiseTracker({ app }: any) {
         <li className="flex justify-between gap-2"><span>لتعود لنفس المستوى اليوم</span><Num className="text-ink font-semibold">{fmt(round500(h.now.keepLevel))}</Num></li>
       </ul>
       {h.now.assumed > 0 && <p className="mt-2 text-[10.5px] text-ink-3">آخر شهر منشور رسميًا {monthLabel(h.now.lastPublished)} — الأشهر بعده (<Num>{h.now.assumed}</Num>) محسوبة بآخر معدل منشور.</p>}
-    </Result> : <p className="text-[12.5px] text-ink-2 leading-relaxed">سجّل راتبك عند كل تغيير (شهر الزيادة والراتب الجديد) — نحسب كم أكل التضخم منه، وهل كانت كل زيادة زيادة فعلًا. السجل لك وحدك ولا يُشارك.</p>}
+    </Result> : <p className="text-[12.5px] text-ink-2 leading-relaxed">سجّل راتبك عند كل تغيير (شهر الزيادة والراتب الجديد) — نحسب أثر التضخم عليه، وهل كانت كل زيادة زيادة فعلًا. السجل لك وحدك ولا يُشارك.</p>}
 
     <section><h4 className="text-[13px] font-medium mb-2">سجل راتبك</h4>
       <div className="space-y-2"><Field label="الشهر" value={month} onChange={setMonth} type="month" unit="" />
@@ -93,7 +99,7 @@ export function RaiseTracker({ app }: any) {
     <section><h4 className="text-[13px] font-medium mb-2">زيادة معروضة عليك؟</h4>
       <Field label="نسبة الزيادة" value={offer} onChange={setOffer} unit="%" />
       <p className="mt-2 text-[12.5px] text-ink-2">مقابل آخر تضخم سنوي منشور (<Num>{latest}</Num>%، {monthLabel(lastPub && lastPub[0])}): <span className={real >= 0 ? "text-good font-medium" : "text-warn font-medium"}>قوّتك الشرائية <Num>{pct(real)}</Num></span>{real < 0 ? " — تخفيض مقنّع، والتضخم حجتك الأقوى في النقاش." : ""}</p>
-      <Secondary onClick={() => { app.closeSheet(); app.openSheet("tool", { id: "raise" }); }} className="w-full h-11 mt-2">هل ده وقت طلب الزيادة؟</Secondary>
+      <Secondary onClick={() => { app.closeSheet(); app.openSheet("tool", { id: "raise" }); }} className="w-full h-11 mt-2">هل هذا وقت طلب الزيادة؟</Secondary>
     </section>
 
     <section><h4 className="text-[13px] font-medium mb-2">التضخم الرسمي — آخر 12 شهرًا</h4>

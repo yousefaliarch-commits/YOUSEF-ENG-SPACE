@@ -98,16 +98,22 @@ export const freeText = (v?: any, t?: any) => AR_CHARS.test(v) && (t == null || 
 export function trFind(core?: any, depth?: any) {
   const ex = DICT.exact.get(core); if (ex != null) return ex;
   if (depth > 5) return null; const sub = (x?: any) => trCore(x, depth + 1);
-  let best = null, bestScore = Infinity;
+  let best = null, bestScore = Infinity, fallback: string | null = null;
   const offer = (out?: any) => { if (out == null) return false; const sc = arResidue(out); if (sc < bestScore) { best = out; bestScore = sc; } return sc === 0; };
   // 1. patterns, most specific first — each with its shortest and its longest reading
   for (const p of DICT.pats) {
     if (!core.includes(p.key)) continue;
     for (const re of [p.re, p.reG]) {
       const mm = re.exec(core); if (!mm) continue;
+      // a short pattern («{0} يوم», «منذ {0}», «الدرجة {0}») must not swallow a list joined by separators: «… · دوام كامل · منذ يوم»
+      // is read segment by segment (step 3), never as «{0}=… · منذ» + "days"
+      const swallows = p.w <= 8 && mm.slice(1).some((v: string) => v && TR_SEPS.some((sep) => v.includes(sep)) && !TR_SEPS.some((sep) => p.key.includes(sep.trim())));
       const caps: any = {}; let free = false;
       p.names.forEach((name, i) => { const v = mm[i + 1] || ""; const t = AR_CHARS.test(v) ? sub(v) : v; if (freeText(v, t)) free = true; caps[name] = t == null ? v : t; });
-      if (!free && offer(fillPattern(p.en, caps))) return best;
+      if (free) continue;
+      // kept aside: it wins only when reading the list segment by segment (step 3) leaves more Arabic behind
+      if (swallows) { const out = fillPattern(p.en, caps); if (fallback == null || arResidue(out) < arResidue(fallback)) fallback = out; continue; }
+      if (offer(fillPattern(p.en, caps))) return best;
     }
   }
   // 2. a known string inside quotes / brackets, after a leading mark, or before trailing punctuation
@@ -116,7 +122,7 @@ export function trFind(core?: any, depth?: any) {
   w = /^\(([^()]+)\)$/.exec(core); if (w) { const t = inner(w[1]); if (t != null && offer(`(${t})`)) return best; }
   w = /^([·•—–+#@]\s?|\d+[.)]\s)([\s\S]+)$/.exec(core); if (w && AR_CHARS.test(w[2])) { const t = inner(w[2]); if (t != null && offer(w[1] + t)) return best; }
   w = /([:：.…؟?!،؛]+)$/.exec(core); if (w && w.index > 0) { const t = inner(core.slice(0, w.index)); if (t != null && offer(t + w[1].replace(/[؟،؛：]/g, (c) => PUNCT_EN[c]))) return best; }
-  if (core.includes("\uE000")) return best; // a sentence with element markers is only ever matched whole
+  if (core.includes("\uE000")) return fallback != null && (best == null || arResidue(fallback) < bestScore) ? fallback : best; // a sentence with element markers is only ever matched whole
   // 3. segments joined by separators — neighbouring segments are merged when together they are a known string
   for (const sep of TR_SEPS) {
     if (!core.includes(sep)) continue; const segs = core.split(sep); const out: any = []; let any = false, free = false;
@@ -129,6 +135,7 @@ export function trFind(core?: any, depth?: any) {
     }
     if (any && !free && offer(out.join(sep === "، " ? ", " : sep))) return best;
   }
+  if (fallback != null && (best == null || arResidue(fallback) < bestScore)) return fallback;
   return best;
 }
 
@@ -142,6 +149,9 @@ export const I18N_ATTRS = ["placeholder", "aria-label", "title", "alt", "aria-de
 export const I18N_SKIP = 'script,style,textarea,code,pre,[translate="no"],[contenteditable="true"],[contenteditable=""]';
 
 export const I18N_ATTR_SEL = I18N_ATTRS.map((a) => `[${a}]`).join(",");
+// A field the member types into (textarea, translate="no") keeps its CONTENT untranslated, but its placeholder / label / title
+// are the app's own words: only a skipped ANCESTOR (or code itself) keeps an element's attributes as they are.
+export const attrSkip = (el: Element) => !!(el.matches("script,style,code,pre") || (el.parentElement && el.parentElement.closest(I18N_SKIP)));
 
 export const I18ND: any = { mo: null, orig: new WeakMap(), wrote: new WeakMap(), texts: new Set(), aorig: new WeakMap(), els: new Set() };
 
@@ -220,9 +230,10 @@ export function i18nAttr(el?: any, name?: any) {
 export function i18nWalk(root?: any, skipCache?: any) {
   if (!root) return;
   if (root.nodeType === 3) { i18nParent(root.parentNode, skipCache); return; }
-  if (root.nodeType !== 1 || root.closest(I18N_SKIP)) return;
+  if (root.nodeType !== 1 || attrSkip(root)) return;
   const withAttrs = root.matches(I18N_ATTR_SEL) ? [root, ...root.querySelectorAll(I18N_ATTR_SEL)] : root.querySelectorAll(I18N_ATTR_SEL);
-  withAttrs.forEach((el) => { if (!el.closest(I18N_SKIP)) I18N_ATTRS.forEach((a) => { if (el.hasAttribute(a)) i18nAttr(el, a); }); });
+  withAttrs.forEach((el) => { if (!attrSkip(el)) I18N_ATTRS.forEach((a) => { if (el.hasAttribute(a)) i18nAttr(el, a); }); });
+  if (root.closest(I18N_SKIP)) return;
   const parents = new Set<any>(); const tw = document.createTreeWalker(root, 4); let n;
   while ((n = tw.nextNode())) if (AR_CHARS.test(n.nodeValue) || I18ND.orig.has(n)) parents.add(n.parentNode);
   parents.forEach((p) => i18nParent(p, skipCache));
@@ -233,7 +244,7 @@ export function i18nOnMutations(recs?: any) {
   for (const r of recs) {
     if (r.type === "childList") r.addedNodes.forEach((n) => { if (n.nodeType === 3) parents.add(n.parentNode); else if (n.nodeType === 1) roots.push(n); });
     else if (r.type === "characterData") parents.add(r.target.parentNode);
-    else if (r.type === "attributes" && r.target.nodeType === 1 && !r.target.closest(I18N_SKIP)) i18nAttr(r.target, r.attributeName);
+    else if (r.type === "attributes" && r.target.nodeType === 1 && !attrSkip(r.target)) i18nAttr(r.target, r.attributeName);
   }
   roots.forEach((el) => { if (el.isConnected) i18nWalk(el, skipCache); });
   parents.forEach((p) => { if (p && p.isConnected) i18nParent(p, skipCache); });

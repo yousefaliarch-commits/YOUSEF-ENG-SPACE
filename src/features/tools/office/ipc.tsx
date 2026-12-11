@@ -171,7 +171,7 @@ function Editor({ body: b, set, ctx }: { body: Body; set: (b: Body) => void; ctx
                 <TextField label="بيان الأعمال" value={it.desc} onChange={(v) => setI({ ...it, desc: v })} />
                 <Grid2>
                   <TextField label="الوحدة" value={it.unit} onChange={(v) => setI({ ...it, unit: v })} />
-                  <NumField label="الفئة" unit="ج.م" value={it.rate} onChange={(v) => setI({ ...it, rate: v })} />
+                  <NumField label="سعر الوحدة" unit="ج.م" value={it.rate} onChange={(v) => setI({ ...it, rate: v })} />
                   <NumField label="كمية العقد" value={it.qc} onChange={(v) => setI({ ...it, qc: v })} />
                   <NumField label="الكمية السابقة" value={it.qp} onChange={(v) => setI({ ...it, qp: v })} />
                   <NumField label="كمية الفترة" value={it.qq} onChange={(v) => setI({ ...it, qq: v })} />

@@ -295,3 +295,32 @@
 دقّق سيرتك أولًا بـ	Check your CV first with the
 مدقق السيرة الهندسية	engineering CV audit
 دفعة {n}	class of {n}
+# context fixes (design review 2026-12): one Arabic word, the meaning it has everywhere it is shown
+العرض	Width
+الحجم	Volume
+المراجعات	Checks
+السابق	Previous
+المنفّذ	Performer
+غرفة التفتيش	Manhole
+سعر الوحدة	Unit rate
+مستخلص جاري	Interim certificate
+الدرجة الأولى	Grade 1
+الدرجة الثانية	Grade 2
+الدرجة الثالثة	Grade 3
+الدرجة الرابعة	Grade 4
+الدرجة الخامسة	Grade 5
+الدرجة السادسة	Grade 6
+الدرجة السابعة	Grade 7
+# tone: professional Arabic in the money calculators (design review 2026-12)
+الرقم المقترح للطلب	The number to ask for
+أقل رقم تقبله	The minimum you’d accept
+جهّز سكريبت التفاوض بهذه الأرقام	Prepare the script with these numbers
+اسأل في غرفة التفاوض	Ask the Negotiation room
+لا توقّع قبل أن تسأل	Don’t sign before you ask
+سأنتقل مع أسرتي	We’ll move as a family
+هل هذا وقت طلب الزيادة؟	Is now the time to ask for a raise?
+اسأل مهندسين سلكوا هذا المسار	Ask someone who did it before you
+يصلك شهريًا تقريبًا	Reaches your account in a regular month, roughly
+قيمة ساعتك الفعلية (شاملة وقت الطريق)	The true value of an hour of your life (including the commute)
+لماذا تنشر رقمك؟ ما الذي صنع الفرق في آخر زيادة؟	Why are you sharing your number? What made the difference in your last raise?
+اكتب العرض بالأرقام ويصوّت الزملاء: أقبل أم أرفض؟	Write the offer in numbers and people vote: take it or turn it down?

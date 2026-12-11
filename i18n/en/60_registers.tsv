@@ -49,7 +49,7 @@ a7b8e3e4	Approval date
 3e7c517f	Approval reference
 47b01314	Additions are valued at contract rates or a newly agreed rate; omissions are deducted at contract rates. No variation is executed before the engineer's written instruction.
 fa5881b3	Time requested
-8cf5e24a	{0} days
+8cf5e24a	{0} {0|day|days}
 c8170236	Description and reason · وصف التغيير وسببه
 6a3e4979	Items · البنود (omissions as negative amounts)
 29fed45e	Additions
@@ -67,7 +67,7 @@ d03a1f46	Submittal log
 1a777b00	Submittal log · سجل اعتمادات الخامات
 3488e2f9	Variation order log
 2d79aa06	Variation order log · سجل أوامر التغيير
-7f13513b	· {0} days late
+7f13513b	· {0} {0|day|days} late
 098d76f9	Approved
 7ebb5489	Time asked
 e08b8aac	Time approved
@@ -87,7 +87,7 @@ f646cbae	Drafts
 33fef773	Working…
 4ccbefce	No documents in this group.
 14bde075	Late
-393e5f78	Late {0} days
+393e5f78	Late {0} {0|day|days}
 a3d0e57f	The question, references, proposed solution and reply date — with the RFI log and what is overdue
 274a5864	Material, manufacturer, properties, attachments and the consultant's code — with the submittal log
 e2abbe91	Variation orders

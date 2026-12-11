@@ -104,7 +104,7 @@ export const POSTS0 = [
 ];
 
 export const NOTIFS0 = [
-  { id: "n9", kind: "match", title: "وظيفة مطابقة لملفك — 96%", body: "حسن علام نشرت «مهندس مكتب فني» في القاهرة الجديدة: مدني · مكتب فني · 3–5 سنوات · Mid-level. النطاق المتوقع 17,500–23,500 ج.م.", when: "منذ 40 دقيقة", target: { type: "job", id: "j2" }, read: false },
+  { id: "n9", kind: "match", title: "وظيفة مطابقة لملفك — 96%", body: "حسن علام نشرت «مهندس مكتب فني» في القاهرة الجديدة: مدني · مكتب فني · 3–5 سنوات · Mid-level. النطاق المتوقع 17,500–23,500 ج.م صافي شهريًا.", when: "منذ 40 دقيقة", target: { type: "job", id: "j2" }, read: false },
   { id: "n1", kind: "reply", title: "رد جديد على سؤالك", body: "#e08c ردّ على «مرتبات المهندس المدني في أوراسكوم…»", when: "منذ ساعة", target: { type: "post", id: "p1" }, read: false },
   { id: "n10", kind: "saved", title: "وظيفة محفوظة تُغلق قريبًا", body: "«مهندس BIM» في ECG — التقديم مباشرة على بريد الشركة الموجود في الإعلان، ويُغلق خلال 3 أيام.", when: "منذ ساعتين", target: { type: "job", id: "j4" }, read: false },
   { id: "n6", kind: "reaction", title: "تفاعل على تعليقك", body: "12 مهندسًا وجدوا تعليقك مفيدًا في «الموقع مقابل المكتب الفني».", when: "منذ ساعتين", target: { type: "post", id: "p2" }, read: false },

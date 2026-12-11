@@ -12,14 +12,20 @@ import { BadgeCheck, LifeBuoy, Mail, MessageCircle, Phone, Send, Users } from "l
 import * as cloud from "../../backend/cloud";
 import { govName, placeName } from "../../data/geo";
 import { posLabel, roleTitle } from "../../domain/taxonomy";
-import { UGC } from "../../i18n/i18n";
+import { UGC, uiLocale } from "../../i18n/i18n";
 import { storeFor, useStore } from "../../lib/runtime";
 import { Empty } from "../../ui/chrome";
 import { FilterChip, Num, Panel, Primary, Secondary } from "../../ui/primitives";
-import { StatusChip, TICKET_STATUS, catName, when } from "../support/support";
+import { StatusChip, TICKET_STATUS, catName } from "../support/support";
 import { Choice, PanelHead, SearchBox, ToneChip } from "./kit";
 
-const day = (t?: any) => { if (!t) return "—"; const d = new Date(t); return isNaN(+d) ? "—" : `${when(t)} ${d.getFullYear()}`; };
+// a full date in the interface language (English month names in English — the Arabic ones leaked through before)
+const day = (t?: any) => {
+  if (!t) return "—";
+  const d = new Date(t);
+  if (isNaN(+d)) return "—";
+  return new Intl.DateTimeFormat(uiLocale(), { day: "numeric", month: "long", year: "numeric" }).format(d);
+};
 const STAFF: [string, string][] = [["member", "عضو"], ["moderator", "مشرف"], ["admin", "مسؤول"]];
 const VSTATUS: Record<string, [string, string]> = { pending: ["قيد المراجعة", "warn"], approved: ["موثّق", "good"], rejected: ["مرفوض", "bad"], withdrawn: ["سُحب", "default"], expired: ["انتهت المهلة", "default"] };
 

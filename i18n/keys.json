@@ -213,7 +213,7 @@
   "p": "app/AppView.tsx",
   "n": 1
  },
- "«{0}»: {1} إشعار فوري للمطابقين تمامًا · النطاق المعروض {2}–{3} ج.م.": {
+ "«{0}»: {1} إشعار فوري للمطابقين تمامًا · النطاق المعروض {2}–{3} ج.م صافي.": {
   "k": "t",
   "p": "app/AppView.tsx",
   "n": 1,
@@ -5669,7 +5669,7 @@
   "p": "data/seed.ts",
   "n": 1
  },
- "حسن علام نشرت «مهندس مكتب فني» في القاهرة الجديدة: مدني · مكتب فني · 3–5 سنوات · Mid-level. النطاق المتوقع 17,500–23,500 ج.م.": {
+ "حسن علام نشرت «مهندس مكتب فني» في القاهرة الجديدة: مدني · مكتب فني · 3–5 سنوات · Mid-level. النطاق المتوقع 17,500–23,500 ج.م صافي شهريًا.": {
   "k": "s",
   "p": "data/seed.ts",
   "n": 1
@@ -6099,63 +6099,63 @@
  },
  "يناير": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "فبراير": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "مارس": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "أبريل": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "مايو": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "يونيو": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "يوليو": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "أغسطس": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "سبتمبر": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "أكتوبر": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "نوفمبر": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "ديسمبر": {
   "k": "s",
-  "p": "doc/text.ts,features/market/raise-tracker.tsx,features/support/support.tsx",
-  "n": 3
+  "p": "doc/text.ts",
+  "n": 1
  },
  "الشعبة المدنية": {
   "k": "s",
@@ -12650,7 +12650,7 @@
  "ج.م": {
   "k": "x",
   "p": "features/admin/AdminView.tsx,features/market/live-salary.tsx,features/sheets/sheets.tsx,features/stack/stack.tsx,features/tabs/tabs.tsx,features/tools/office/ipc.tsx,features/tools/office/vo.tsx,features/tools/register.tsx,ui/chrome.tsx,ui/feed.tsx,ui/primitives.tsx",
-  "n": 50
+  "n": 47
  },
  "{0} ج.م": {
   "k": "r",
@@ -12801,7 +12801,7 @@
   "p": "features/admin/AdminView.tsx",
   "n": 1
  },
- "توزيع الرواتب المرجعية": {
+ "توزيع الرواتب المرجعية (صافي)": {
   "k": "s",
   "p": "features/admin/AdminView.tsx",
   "n": 2
@@ -16265,7 +16265,7 @@
   "n": 1,
   "x": "monthLabel(h.now.lastPublished) | EL <Num>{h.now.assumed}</Num>"
  },
- "سجّل راتبك عند كل تغيير (شهر الزيادة والراتب الجديد) — نحسب كم أكل التضخم منه، وهل كانت كل زيادة زيادة فعلًا. السجل لك وحدك ولا يُشارك.": {
+ "سجّل راتبك عند كل تغيير (شهر الزيادة والراتب الجديد) — نحسب أثر التضخم عليه، وهل كانت كل زيادة زيادة فعلًا. السجل لك وحدك ولا يُشارك.": {
   "k": "x",
   "p": "features/market/raise-tracker.tsx",
   "n": 1
@@ -16476,7 +16476,7 @@
   "p": "features/market/raise-tracker.tsx",
   "n": 1
  },
- "هل ده وقت طلب الزيادة؟": {
+ "هل هذا وقت طلب الزيادة؟": {
   "k": "x",
   "p": "features/market/raise-tracker.tsx",
   "n": 1
@@ -16971,7 +16971,7 @@
  "الفئة": {
   "k": "x",
   "p": "features/qaqc/qaqc.tsx,features/stack/stack.tsx,features/tools/office/boq-ui.tsx,features/tools/office/ipc.tsx,features/tools/office/vo.tsx",
-  "n": 11
+  "n": 9
  },
  "نطاق القائمة (اختياري)": {
   "k": "x",
@@ -17302,8 +17302,8 @@
  },
  "متابعة": {
   "k": "s",
-  "p": "features/settings/settings.tsx,features/stack/stack.tsx",
-  "n": 4
+  "p": "features/settings/settings.tsx",
+  "n": 1
  },
  "السماح بالرسائل الخاصة من الزملاء": {
   "k": "s",
@@ -18073,12 +18073,12 @@
   "p": "features/sheets/sheets.tsx",
   "n": 1
  },
- "اكتب العرض بالأرقام والناس تصوّت: أقبل ولا أرفض؟": {
+ "اكتب العرض بالأرقام ويصوّت الزملاء: أقبل أم أرفض؟": {
   "k": "s",
   "p": "features/sheets/sheets.tsx",
   "n": 1
  },
- "ليه بتنشر رقمك؟ إيه اللي فرق في آخر زيادة؟": {
+ "لماذا تنشر رقمك؟ ما الذي صنع الفرق في آخر زيادة؟": {
   "k": "s",
   "p": "features/sheets/sheets.tsx",
   "n": 1
@@ -18535,7 +18535,7 @@
   "n": 1,
   "x": "EL <Num className=\"text-[18px] font-semibold text-ink\">{fmt(gro"
  },
- "يصل حسابك في الشهر العادي تقريبًا": {
+ "يصلك شهريًا تقريبًا": {
   "k": "x",
   "p": "features/sheets/sheets.tsx",
   "n": 1
@@ -18662,12 +18662,12 @@
   "p": "features/sheets/sheets.tsx",
   "n": 1
  },
- ") — رقم قابل للدفاع بالأرقام": {
+ ") — رقم تدعمه أرقام السوق": {
   "k": "x",
   "p": "features/sheets/sheets.tsx",
   "n": 1
  },
- "اطلب {0} ج.م (+{1}) — رقم قابل للدفاع بالأرقام": {
+ "اطلب {0} ج.م (+{1}) — رقم تدعمه أرقام السوق": {
   "k": "r",
   "p": "features/sheets/sheets.tsx",
   "n": 1,
@@ -18770,7 +18770,7 @@
   "p": "features/sheets/sheets.tsx",
   "n": 2
  },
- "القيمة الحقيقية لساعة عمرك (شاملة الطريق)": {
+ "قيمة ساعتك الفعلية (شاملة وقت الطريق)": {
   "k": "x",
   "p": "features/sheets/sheets.tsx",
   "n": 1
@@ -18876,7 +18876,7 @@
   "p": "features/sheets/sheets.tsx",
   "n": 1
  },
- "اسأل غرفة التفاوض": {
+ "اسأل في غرفة التفاوض": {
   "k": "x",
   "p": "features/sheets/sheets.tsx",
   "n": 1
@@ -18922,12 +18922,12 @@
   "p": "features/sheets/sheets.tsx",
   "n": 1
  },
- "الرقم اللي تطلبه": {
+ "الرقم المقترح للطلب": {
   "k": "x",
   "p": "features/sheets/sheets.tsx",
   "n": 1
  },
- "الحد الأدنى اللي تقبله": {
+ "أقل رقم تقبله": {
   "k": "x",
   "p": "features/sheets/sheets.tsx",
   "n": 1
@@ -18947,7 +18947,7 @@
   "p": "features/sheets/sheets.tsx",
   "n": 1
  },
- "جهّز السكريبت بالأرقام دي": {
+ "جهّز سكريبت التفاوض بهذه الأرقام": {
   "k": "x",
   "p": "features/sheets/sheets.tsx",
   "n": 1
@@ -19013,7 +19013,7 @@
   "p": "features/sheets/sheets.tsx",
   "n": 1
  },
- "اسأل من عملها قبلك": {
+ "اسأل مهندسين سلكوا هذا المسار": {
   "k": "x",
   "p": "features/sheets/sheets.tsx",
   "n": 1
@@ -19108,7 +19108,7 @@
   "p": "features/sheets/sheets.tsx",
   "n": 1
  },
- "متمضيش قبل ما تسأل": {
+ "لا توقّع قبل أن تسأل": {
   "k": "s",
   "p": "features/sheets/sheets.tsx",
   "n": 1
@@ -19128,7 +19128,7 @@
   "p": "features/sheets/sheets.tsx",
   "n": 1
  },
- "هنتنقل بالعيلة": {
+ "سأنتقل مع أسرتي": {
   "k": "s",
   "p": "features/sheets/sheets.tsx",
   "n": 1
@@ -19810,6 +19810,11 @@
   "p": "features/stack/stack.tsx",
   "n": 1,
   "x": "EL <Num>{nums.length}</Num>"
+ },
+ "ج.م صافي": {
+  "k": "s",
+  "p": "features/stack/stack.tsx,ui/feed.tsx",
+  "n": 3
  },
  "{0} رد": {
   "k": "r",
@@ -24914,10 +24919,10 @@
   "n": 1,
   "x": "x.mh | x.len || 0 | m3(r.nodes[i]?.ilInMm) | m3(r.nodes[i]?.depthMm) | r.nodes[i]?.checks.some((c) => c.ok === false) ? \" ✗\" : \"\""
  },
- "الغرفة": {
+ "غرفة التفتيش": {
   "k": "s",
-  "p": "features/tools/mep/drain-run.tsx,features/tools/mep/sprinkler.tsx",
-  "n": 7
+  "p": "features/tools/mep/drain-run.tsx",
+  "n": 2
  },
  "الطول من السابقة": {
   "k": "s",
@@ -25022,6 +25027,11 @@
   "k": "s",
   "p": "features/tools/mep/drain-run.tsx",
   "n": 1
+ },
+ "الغرفة": {
+  "k": "s",
+  "p": "features/tools/mep/drain-run.tsx,features/tools/mep/sprinkler.tsx",
+  "n": 5
  },
  "المسافة التراكمية": {
   "k": "s",
@@ -26131,6 +26141,11 @@
   "k": "s",
   "p": "features/tools/office/ipc.tsx",
   "n": 4
+ },
+ "سعر الوحدة": {
+  "k": "s",
+  "p": "features/tools/office/ipc.tsx",
+  "n": 2
  },
  "كمية العقد": {
   "k": "s",
@@ -33095,7 +33110,7 @@
   "n": 1,
   "x": "EL <Coins size={10} /> | c.origin | FX_NAMES[c.pay.basis] | EL <Num>{c.pay.mult}</Num>"
  },
- "{0}{1} ج.م": {
+ "{0}{1} ج.م صافي": {
   "k": "r",
   "p": "ui/feed.tsx",
   "n": 1,

@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { ImagePlus, LifeBuoy, Plus, Send, X } from "lucide-react";
 import { isCloud } from "../../backend/config";
 import * as cloud from "../../backend/cloud";
-import { UGC } from "../../i18n/i18n";
+import { UGC, uiLocale } from "../../i18n/i18n";
 import { storeFor, useStore } from "../../lib/runtime";
 import { imageError, processImage, useImagePicker } from "../../lib/media";
 import { Empty, SectionTitle, TextInput } from "../../ui/chrome";
@@ -18,9 +18,13 @@ export const TICKET_CATS: [string, string][] = [["account", "الحساب"], ["s
 export const TICKET_STATUS: Record<string, [string, string]> = { open: ["مفتوحة", "accent"], review: ["قيد المراجعة", "warn"], answered: ["تم الرد", "good"], closed: ["مغلقة", "neutral"] };
 export const catName = (c?: string) => (TICKET_CATS.find((x) => x[0] === c) || [, "أخرى"])[1];
 export const StatusChip = ({ s }: any) => { const [l, tone] = TICKET_STATUS[s] || TICKET_STATUS.open; return <Chip tone={tone === "neutral" ? undefined : tone} className="h-6 px-2 text-[10.5px] shrink-0">{l}</Chip>; };
-const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 // the app writes numbers in Western digits everywhere; dates follow
-export const when = (t?: any) => { const d = new Date(t); return isNaN(+d) ? "" : `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+// «14 نوفمبر» / "14 November": the month follows the interface language
+export const when = (t?: any) => {
+  const d = new Date(t);
+  if (isNaN(+d)) return "";
+  return new Intl.DateTimeFormat(uiLocale(), { day: "numeric", month: "long" }).format(d);
+};
 const dataUrlBlob = (u: string) => { const [h, b] = u.split(","); const bin = atob(b); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: (h.match(/data:([^;]+)/) || [, "image/jpeg"])[1] }); };
 
 // the demo keeps tickets in the shared app store (the demo console reads the same list)

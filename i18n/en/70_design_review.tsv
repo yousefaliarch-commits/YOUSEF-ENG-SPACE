@@ -1,0 +1,9 @@
+# design review 2026-12: net label on every salary figure, professional Arabic tone in the money calculators
+f38218e2	“{0}”: {1} instant notifications to exact matches · range shown EGP {2}–{3} net.
+07a31ad1	Hassan Allam posted “Technical Office Engineer” in New Cairo: Civil · Technical Office · 3–5 years · Mid-level. Expected range EGP 17,500–23,500 net a month.
+0314cb8d	Reference salary distribution (net)
+9748f519	Log your salary every time it changes (the month and the new salary) — we work out what inflation did to it, and whether each raise was really a raise. The log is yours alone and is never shared.
+9a713d4e	) — a number backed by market figures
+29b85bd4	Ask for {0} EGP (+{1}) — a number backed by market figures
+9bd1fc25	EGP net
+9f902f05	{0}{1} EGP net
