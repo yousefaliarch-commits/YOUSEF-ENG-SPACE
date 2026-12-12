@@ -31,6 +31,7 @@ import { Windowed } from "../../ui/windowed";
 import { isCloud } from "../../backend/config";
 import { LiveSalaryPanel, useLiveSalary } from "../market/live-salary";
 import { SalaryInsightCard } from "../ai/SalaryInsight";
+import { FilterBar, MenuButton } from "../../ui/menu";
 
 export const engagement = (p?: any) => (p.reactions.agree || 0) + (p.reactions.disagree || 0) + (p.reactions.useful || 0) + countComments(p.comments) * 3;
 
@@ -154,8 +155,14 @@ export function CommunityScreen({ app }: any) {
       <button type="button" onClick={() => app.openSheet("compose")} className="press w-full flex items-center gap-3 p-3.5 rounded-2xl bg-surface border border-dashed border-line-3 text-start hover:border-accent/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
         <IdentityFace a={authorOf(p, p.identity)} size={40} /><span className="min-w-0"><span className="block text-[14px] font-medium">{sup ? gx(p.gender, "اسأل زملاءك، أو شارك تجربة من الموقع", "اسألي زملاءك، أو شاركي تجربة من الموقع") : gx(p.gender, "اسأل، أو اعرض رقمك، أو خلّي الناس تصوّت", "اسألي، أو اعرضي رقمك، أو خلّي الناس تصوّت")}</span><span className="block text-[11.5px] text-ink-2 leading-snug">علنًا باسمك أو مجهولًا — {gx(p.gender, "تختار", "تختارين")} في كل منشور.</span></span>
       </button>
-      <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar"><FilterChip on={roomF === "all"} onClick={() => setRoomF("all")}>الكل</FilterChip><FilterChip on={roomF === "verified"} onClick={() => setRoomF("verified")}><BadgeCheck size={12} />مهندسون موثّقون</FilterChip><FilterChip on={roomF === "employers-any"} onClick={() => setRoomF("employers-any")}><Building2 size={12} />جهات العمل</FilterChip>{followed.map((r) => <FilterChip key={r.id} on={roomF === r.id} onClick={() => setRoomF(r.id)}><r.icon size={12} />{r.name}</FilterChip>)}</div>
-      <div className="-mx-4 px-4 flex items-center gap-2 overflow-x-auto no-scrollbar"><span className="shrink-0 text-[11px] text-ink-3 inline-flex items-center gap-1"><ArrowUpDown size={12} /> ترتيب</span>{POST_SORTS.map(([id, l, I]: any) => <FilterChip key={id} on={sort === id} onClick={() => setSort(id)}><I size={12} />{l}</FilterChip>)}</div>
+      <FilterBar>
+        <MenuButton label="المصدر" title="اعرض منشورات" value={roomF === "all" ? null : roomF}
+          options={[{ id: "verified", label: "مهندسون موثّقون", icon: BadgeCheck }, { id: "employers-any", label: "جهات العمل", icon: Building2 }, ...followed.map((r) => ({ id: r.id, label: r.name, icon: r.icon, group: "غرفك" }))]}
+          onChange={(v) => setRoomF(v || "all")} />
+        <MenuButton label="الترتيب" title="الترتيب" icon={ArrowUpDown} valueOnly clearable={false} value={sort}
+          options={POST_SORTS.map(([id, l, I]: any) => ({ id, label: l, icon: I }))}
+          onChange={(v) => v && setSort(v)} />
+      </FilterBar>
       <div key={roomF + sort} className="space-y-3 stagger">{feed.length === 0 ? <Empty icon={MessageCircle} title={sort === "open" ? "لا أسئلة بلا إجابة" : "الغرفة هادية"} body={sort === "open" ? "كل سؤال هنا له إجابة معتمدة — جرّب ترتيبًا آخر." : "كن أول من يفتح النقاش هنا."} action="اكتب منشورًا" onAction={() => app.openSheet("compose", { room: roomF })} /> : <Windowed items={feed} render={(x) => <PostCard key={x.id} p={x} app={app} compact />} />}</div>
       </>}
       <p className="pb-2 text-center text-[10px] text-ink-4">{sup ? "حساب مشرف موقع · المجتمع فقط — الأرقام المالية مخفية" : "جميع الرواتب بيانات توضيحية"}</p>
@@ -181,11 +188,24 @@ export function JobsScreen({ app }: any) {
     <div className="py-4 space-y-3">
       <div className="px-1 flex items-end justify-between gap-3"><div><h1 className="text-[22px] font-medium">الوظائف</h1><p className="text-[12px] text-ink-2 leading-snug">{co ? "تصنيف إلزامي، نطاق راتب يحسبه EngSpace، والتقديم يصلك مباشرة على بريدك." : perfect ? `${perfect} وظيفة مطابقة تمامًا لتصنيفك — وصلتك إشعاراتها. التقديم مباشرة مع الشركة.` : "كل إعلان مصنّف بدقة ومقارن بسوقك — والتقديم مباشرة مع الشركة."}</p></div>{co && <Primary onClick={() => app.push({ type: "postjob" })} className="h-10 px-4 text-[13px] press shrink-0"><Plus size={15} /> نشر وظيفة</Primary>}</div>
       <Seg value={f} onChange={(v) => { setF(v); if (v === "match") setSort("best"); }} items={co ? [["company", `وظائف شركتي (${myJobs.length})`], ["all", "السوق كله"]] : [["match", "لك"], ["all", "الكل"], ["saved", `المحفوظة${Object.keys(app.saved).filter((k) => k.startsWith("job:") && app.saved[k]).length ? ` (${Object.keys(app.saved).filter((k) => k.startsWith("job:") && app.saved[k]).length})` : ""}`]]} />
-      <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar"><FilterChip on={disc === "all"} onClick={() => { setDisc("all"); setSub("all"); }}>كل التخصّصات</FilterChip>{DISC.map(([id, l]: any) => <FilterChip key={id} on={disc === id} onClick={() => { setDisc(id); setSub("all"); }}>{l} <Num className="text-[10px] text-ink-3">{scope.filter((x) => x.j.disc === id).length}</Num></FilterChip>)}</div>
-      <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar"><FilterChip on={sub === "all"} onClick={() => setSub("all")}>كل المسارات</FilterChip>{(disc === "all" ? TRACKS : tracksFor(disc)).map(([id, generic]: any) => <FilterChip key={id} on={sub === id} onClick={() => setSub(id)}>{disc === "all" ? generic : trackLabel(id, disc)}</FilterChip>)}</div>
-      <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar"><FilterChip on={pos === "all"} onClick={() => setPos("all")}>كل المسميات</FilterChip>{POSITIONS.map(([id]: any) => <FilterChip key={id} on={pos === id} onClick={() => setPos(id)}>{posShort(id)}</FilterChip>)}</div>
-      <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar"><FilterChip on={region === "all"} onClick={() => setRegion("all")}>كل المناطق</FilterChip>{REGIONS.map(([id, l]: any) => <FilterChip key={id} on={region === id} onClick={() => setRegion(id)}><MapPin size={12} />{l}</FilterChip>)}</div>
-      <div className="-mx-4 px-4 flex items-center gap-2 overflow-x-auto no-scrollbar"><span className="shrink-0 text-[11px] text-ink-3 inline-flex items-center gap-1"><ArrowUpDown size={12} /> ترتيب</span>{JOB_SORTS.filter(([id]: any) => !(co && id === "best")).map(([id, l, I]: any) => <FilterChip key={id} on={sort === id} onClick={() => setSort(id)}><I size={12} />{l}</FilterChip>)}</div>
+      {/* one filter bar: each filter a button that says its value and opens a stacked list (design review 2026-12) */}
+      <FilterBar>
+        <MenuButton label="التخصص" title="التخصص" value={disc === "all" ? null : disc}
+          options={DISC.map(([id, l]: any) => ({ id, label: l, count: scope.filter((x) => x.j.disc === id).length }))}
+          onChange={(v) => { setDisc(v || "all"); setSub("all"); }} />
+        <MenuButton label="المسار" title="المسار" value={sub === "all" ? null : sub}
+          options={(disc === "all" ? TRACKS : tracksFor(disc)).map(([id, generic]: any) => ({ id, label: disc === "all" ? generic : trackLabel(id, disc) }))}
+          onChange={(v) => setSub(v || "all")} />
+        <MenuButton label="المسمى" title="المسمى الوظيفي" value={pos === "all" ? null : pos}
+          options={POSITIONS.map(([id]: any) => ({ id, label: posShort(id) }))}
+          onChange={(v) => setPos(v || "all")} />
+        <MenuButton label="المنطقة" title="المنطقة" icon={MapPin} value={region === "all" ? null : region}
+          options={REGIONS.map(([id, l]: any) => ({ id, label: l }))}
+          onChange={(v) => setRegion(v || "all")} />
+        <MenuButton label="الترتيب" title="الترتيب" icon={ArrowUpDown} valueOnly clearable={false} value={sort}
+          options={JOB_SORTS.filter(([id]: any) => !(co && id === "best")).map(([id, l, I]: any) => ({ id, label: l, icon: I }))}
+          onChange={(v) => v && setSort(v)} />
+      </FilterBar>
       <div className="px-1 flex items-center justify-between text-[11px] text-ink-3"><span><Num>{list.length}</Num> وظيفة{active ? ` · ${active} مرشح${active > 1 ? "ات" : ""}` : ""}</span>{active > 0 && <button type="button" onClick={reset} className="text-accent hover:underline underline-offset-4">إعادة الضبط</button>}</div>
       <div key={f + disc + sub + pos + region + sort} className="space-y-3 stagger">{list.length === 0 ? <Empty icon={f === "saved" ? Bookmark : Briefcase} title={f === "match" ? "لا وظائف مطابقة بعد" : f === "company" ? "لم تنشر وظائف بعد" : f === "saved" ? "لا وظائف محفوظة" : "لا وظائف هنا"} body={f === "match" ? "نُخطرك فور نشر وظيفة تطابق تخصّصك ومسارك ومسمّاك ومكانك." : f === "company" ? "انشر إعلانك الأول — الصق الوصف ونصنّفه لك." : f === "saved" ? "احفظ الوظائف التي تنوي التقديم عليها لتعود إليها هنا." : "جرّب مرشحات أوسع."} action={f === "company" ? "نشر وظيفة" : f === "all" && [disc, sub, pos, region].every((x) => x === "all") ? null : "عرض الكل"} onAction={() => f === "company" ? app.push({ type: "postjob" }) : (setF("all"), reset())} /> : <Windowed items={list} render={(j) => <JobCard key={j.id} job={j} app={app} />} />}</div>
       {!co && list.length > 0 && <p className="pb-2 text-center text-[10px] text-ink-4">التقديم يتم مباشرة مع الشركة عبر بريدك أو هاتفك — EngSpace لا يتوسط ولا يحتفظ بطلبك</p>}
@@ -216,9 +236,17 @@ export function CompaniesBody({ app }: any) {
   return (
     <div className="space-y-3">
       <label className="flex items-center gap-2.5 h-12 px-4 rounded-2xl bg-surface border border-line-2 focus-within:ring-2 focus-within:ring-accent"><Search size={17} className="text-ink-3 shrink-0" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث باسم الشركة أو القطاع أو المحافظة" aria-label="بحث عن شركة" className="w-full min-w-0 bg-transparent text-[14px] placeholder:text-ink-4 focus:outline-none" />{q && <button type="button" aria-label="مسح البحث" onClick={() => setQ("")} className="grid place-items-center w-8 h-8 rounded-full text-ink-2 hover:text-ink"><X size={15} /></button>}</label>
-      <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar"><FilterChip on={cat === "all"} onClick={() => setCat("all")}>كل الفئات</FilterChip>{CATS.map(([id, l]: any) => <FilterChip key={id} on={cat === id} onClick={() => setCat(id)}>{l} <Num className="text-[10px] text-ink-3">{COMPANIES.filter((c) => c.cat === id).length}</Num></FilterChip>)}</div>
-      <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar"><FilterChip on={region === "all"} onClick={() => setRegion("all")}>كل المناطق</FilterChip>{REGIONS.map(([id, l]: any) => <FilterChip key={id} on={region === id} onClick={() => setRegion(id)}><MapPin size={12} />{l}</FilterChip>)}</div>
-      <div className="-mx-4 px-4 flex items-center gap-2 overflow-x-auto no-scrollbar"><span className="shrink-0 text-[11px] text-ink-3 inline-flex items-center gap-1"><ArrowUpDown size={12} /> ترتيب</span>{[["reports", "الأكثر تقارير"], ["median", "الأعلى راتبًا"], ["recommend", "الأعلى توصية"], ["founded", "الأقدم"]].map(([id, l]: any) => <FilterChip key={id} on={sort === id} onClick={() => setSort(id)}>{l}</FilterChip>)}</div>
+      <FilterBar>
+        <MenuButton label="الفئة" title="فئة الشركة" value={cat === "all" ? null : cat}
+          options={CATS.map(([id, l]: any) => ({ id, label: l, count: COMPANIES.filter((c) => c.cat === id).length }))}
+          onChange={(v) => setCat(v || "all")} />
+        <MenuButton label="المنطقة" title="المنطقة" icon={MapPin} value={region === "all" ? null : region}
+          options={REGIONS.map(([id, l]: any) => ({ id, label: l }))}
+          onChange={(v) => setRegion(v || "all")} />
+        <MenuButton label="الترتيب" title="الترتيب" icon={ArrowUpDown} valueOnly clearable={false} value={sort}
+          options={[["reports", "الأكثر تقارير"], ["median", "الأعلى راتبًا"], ["recommend", "الأعلى توصية"], ["founded", "الأقدم"]].map(([id, l]) => ({ id, label: l }))}
+          onChange={(v) => v && setSort(v)} />
+      </FilterBar>
       {CAT_DESC[cat] && <div className="p-3.5 rounded-2xl border border-info/20 bg-info/10 text-[12.5px] leading-[1.8]"><span className="inline-flex items-center gap-1.5 font-medium text-info"><Coins size={14} /> {catName(cat)}</span><p className="mt-1 text-ink-2">{CAT_DESC[cat]}</p>{cat === "backoffice" && <p className="mt-1 text-[11px] text-ink-3">أسعار مرجعية: <Num>1</Num> USD ≈ <Num>{FX.USD}</Num> ج.م · <Num>1</Num> SAR ≈ <Num>{FX.SAR}</Num> · <Num>1</Num> AED ≈ <Num>{FX.AED}</Num> · <Num>1</Num> EUR ≈ <Num>{FX.EUR}</Num> — تقريبية، تُحدَّث شهريًا.</p>}</div>}
       <div key={sort + q + cat + region} className="space-y-3 stagger">{list.length === 0 ? <Empty icon={Search} title="لا نتائج" body="لا شركة تطابق هذا المزيج. وسّع الفئة أو المنطقة." action="إعادة الضبط" onAction={() => { setQ(""); setCat("all"); setRegion("all"); }} /> : <Windowed items={list} render={(c) => <CompanyRow key={c.id} c={c} app={app} />} />}</div>
       <p className="pb-2 text-center text-[10px] text-ink-4 leading-relaxed"><Num>{list.length}</Num> من <Num>{COMPANIES.length}</Num> جهة · <Num>{withLogo}</Num> شعارًا حقيقيًا من المواقع الرسمية وويكيبيديا · الحقائق من السجل العام والأرقام نموذجية</p>
@@ -241,9 +269,17 @@ export function SalariesBody({ app }: any) {
       {app.isCo && <div className="p-3.5 rounded-2xl border border-accent/20 bg-wash text-[12px] leading-relaxed"><p className="font-medium inline-flex items-center gap-1.5"><Scale size={14} className="text-accent" /> حدود اطلاع حسابات الشركات</p><p className="mt-1 text-ink-2">متوسطات ونطاقات السوق فقط — لتعرض أرقامًا عادلة. لا أرقام فردية، ولا تفاصيل مسميات لشركات غير شركتك.</p></div>}
       <div className="px-1 flex items-start justify-between gap-3"><p className="text-[12px] text-ink-2 leading-snug">صافي شهري بالجنيه — ما يصل حسابك بعد الضرائب والتأمينات · نموذج {DATASET.version}</p>{can(pr, "reveal") && <Primary onClick={() => app.openSheet("contribute", { disc, exp, gov: g, city })} className="h-10 px-4 text-[13px] press shrink-0">شارك راتبك</Primary>}</div>
       <div className="space-y-2">
-        <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">{DISC.map(([id, l]: any) => <FilterChip key={id} on={disc === id} onClick={() => { setDisc(id); if (!tracksFor(id).some((t) => t[0] === track)) setTrack("site"); }}>{l}</FilterChip>)}</div>
-        <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">{tracksFor(disc).map(([id]: any) => <FilterChip key={id} on={track === id} onClick={() => setTrack(id)}>{trackLabel(id, disc)}</FilterChip>)}</div>
-        <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">{EXP.map(([id, l]: any) => <FilterChip key={id} on={exp === id} onClick={() => setExp(id)}>{l}</FilterChip>)}</div>
+        <FilterBar>
+          <MenuButton label="التخصص" title="التخصص" valueOnly clearable={false} value={disc}
+            options={DISC.map(([id, l]: any) => ({ id, label: l }))}
+            onChange={(v) => { if (!v) return; setDisc(v); if (!tracksFor(v).some((t: any) => t[0] === track)) setTrack("site"); }} />
+          <MenuButton label="المسار" title="المسار" valueOnly clearable={false} value={track}
+            options={tracksFor(disc).map(([id]: any) => ({ id, label: trackLabel(id, disc) }))}
+            onChange={(v) => v && setTrack(v)} />
+          <MenuButton label="الخبرة" title="سنوات الخبرة" valueOnly clearable={false} value={exp}
+            options={EXP.map(([id, l]: any) => ({ id, label: l }))}
+            onChange={(v) => v && setExp(v)} />
+        </FilterBar>
         <button type="button" onClick={() => setShowPlace((v) => !v)} aria-expanded={showPlace} className="press w-full flex items-center justify-between gap-2 min-h-11 px-4 py-2 rounded-2xl bg-surface border border-line-2 text-[13px] text-start"><span className="inline-flex items-center gap-2 flex-wrap"><MapPin size={14} className="text-accent shrink-0" />{placeName(g, city)} <span className="text-[11px] text-ink-3">· {regionName(gov(g)[2])} · معامل <Num>{placeMult(g, city).toFixed(2)}</Num></span></span><ChevronDown size={16} className={`shrink-0 text-ink-2 transition-transform ${showPlace ? "rotate-180" : ""}`} /></button>
         {showPlace && <div className="screen-tab p-4 rounded-2xl bg-surface border border-line-2 -mx-1"><GovPicker gov={g} city={city} onChange={(gg, cc) => { setG(gg); setCity(cc); }} /></div>}
       </div>

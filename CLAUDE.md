@@ -255,6 +255,14 @@ Anonymous career and salary network for Egyptian engineers. **Arabic-first, RTL*
   and soft follows.** Classic must stay pixel-identical — any soft change goes inside the block. Tests: `tests/ui-style.test.ts`,
   `e2e/soft-ui.spec.ts`.
 
+- Design review 2026-12 (docs/DESIGN-REVIEW.md): **design review + القائمة المنبثقة.** Every choice is a button that says its value and opens a
+  stacked list (`src/ui/menu.tsx`: `MenuButton` in a `FilterBar` for filters, `MenuField` for form / document fields, `TitleMenu` for a
+  screen with 4+ sections): bottom sheet on phones, popover under the button on desktops, search past 8 options, groups, counts.
+  `Pick` with more than three options IS a `MenuField`; **no sideways chip row for 4+ options and no native `<select>` in new code.**
+  Wave 1 fixes: calculator links open the sheet (`parseHash.sheetTool`); the translator never lets a short pattern swallow a list
+  (fallback) and translates placeholders of member-typed fields (`attrSkip`); context words in `i18n/extra.tsv`; months via `Intl`;
+  «صافي» on every salary; no scrim blur; no emoji. Tests: `tests/menu.test.ts`, `tests/design-review.test.ts`, `e2e/menus.spec.ts`.
+
 - **Website** (docs/WEB.md): **Deploy website** workflow → Cloudflare Pages (`engspace.pages.dev`; pull requests get
   `<branch>.engspace.pages.dev`). Secrets `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` (absent → a notice, never a failure); variables
   `PAGES_PROJECT`, `PUBLIC_URL`. Each deploy adds the site to Supabase Auth redirect URLs (merged, never replaced). `public/_headers` sets caching.

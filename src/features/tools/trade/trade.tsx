@@ -21,6 +21,7 @@ import type { ToolModule } from "../module";
 import { buildSpec } from "../spec";
 import { BrickWall, Construction, Fence, Grid3x3, PaintBucket, PaintRoller, Paintbrush, PanelsTopLeft, Ruler, TrendingDown, Wrench, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { MenuField } from "../../../ui/menu";
 
 type Mode = "batch" | "masonry" | "plaster" | "tiles" | "paint" | "formwork" | "bars" | "falls" | "electric" | "plumbing" | "drywall" | "steel";
 type Field = { k: string; label: string; unit?: string; def: string; pick?: [string, string][]; int?: boolean; adv?: boolean; hint?: string };
@@ -214,15 +215,7 @@ function Editor({ body: b, set, ctx }: { body: Body; set: (b: Body) => void; ctx
   const adv = m.fields.filter((f) => f.adv);
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-3 gap-2">
-        {MODES.map((x) => (
-          <button key={x.id} type="button" aria-pressed={x.id === m.id} onClick={() => put({ mode: x.id })}
-            className={`press min-h-20 p-2 rounded-2xl border text-center ${x.id === m.id ? "bg-wash border-accent/40" : "bg-surface border-line"}`}>
-            <x.icon size={24} strokeWidth={1.75} className="block mx-auto text-accent" aria-hidden="true" />
-            <span className="block mt-1.5 text-[12px] leading-tight">{x.name}</span>
-          </button>
-        ))}
-      </div>
+      <MenuField label="الصنعة" title="الصنعة" options={MODES.map((x) => ({ id: x.id, label: x.name, icon: x.icon }))} value={m.id} onChange={(id) => put({ mode: id })} />
       <Card title={m.name}>
         <div className="space-y-2.5">
           {m.fields.filter((f) => f.pick).map((f) => <Pick key={f.k} label={f.label} items={f.pick!} value={v[f.k]} onChange={(x) => setV(f.k, x)} />)}

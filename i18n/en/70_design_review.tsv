@@ -7,3 +7,26 @@ f38218e2	“{0}”: {1} instant notifications to exact matches · range shown EG
 29b85bd4	Ask for {0} EGP (+{1}) — a number backed by market figures
 9bd1fc25	EGP net
 9f902f05	{0}{1} EGP net
+# menus (src/ui/menu.tsx and the screens that use it)
+435a8667	Admin sections
+48006ad3	Needs a decision
+9640fbcc	Content and members
+2f06d327	Show posts from
+d046a4e4	Your rooms
+8c920f9a	Sort
+32412299	Title
+6951dce3	Job title
+7df15ea9	Company category
+eb9c4e8f	No project
+51245bee	Trade
+1a1a6e70	New cities
+96756580	Project zones
+cb15a311	Cities
+15764082	Markaz
+f8b69a90	Districts
+4b2014ec	City / markaz / district
+1d5cee35	Search
+0d97fd6e	Clear
+0f4d5116	Show results
+f08dbdff	Choose
+347df089	Filters

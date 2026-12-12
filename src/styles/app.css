@@ -323,6 +323,11 @@ html[data-style="soft"] button.hit44[aria-pressed="true"],
 html[data-style="soft"] button[role="checkbox"][aria-checked="true"],
 html[data-style="soft"] button[role="radio"][aria-checked="true"]:is(.border, .rounded-2xl) { box-shadow: var(--soft-inset-sm); border-color: transparent; color: rgb(var(--ink)); }
 html[data-style="soft"] button.hit44[aria-pressed="true"] { color: rgb(var(--accent)); font-weight: 600; }
+/* menus (ui/menu.tsx): a filter with a value presses in like a chosen chip; a menu field is a well; the open list is a raised slab */
+html[data-style="soft"] button.menu-trg[data-active="true"], html[data-style="soft"] button.menu-trg[aria-expanded="true"] { box-shadow: var(--soft-inset-sm); border-color: transparent; background: rgb(var(--canvas)); }
+html[data-style="soft"] button.menu-field { border-color: transparent; box-shadow: var(--soft-inset-sm); }
+html[data-style="soft"] :is(.menu-sheet, .menu-pop) { background: rgb(var(--canvas)); }
+html[data-style="soft"] .menu-search { border-color: transparent; box-shadow: var(--soft-inset-sm); }
 html[data-style="soft"] button[role="radio"]:not([aria-checked="true"]).border { border-color: transparent; box-shadow: var(--soft-raise-sm); }
 html[data-style="soft"] button[role="checkbox"]:not([aria-checked="true"]).border { background: rgb(var(--canvas)); border-color: transparent; box-shadow: var(--soft-raise-sm); }
 
@@ -468,6 +473,28 @@ html[data-desk-shell] .web-topbar { display: none !important; }
     --spring-pop: linear(0, 0.062, 0.215, 0.409, 0.61, 0.791, 0.938, 1.044, 1.11, 1.142, 1.147, 1.133, 1.108, 1.079, 1.049, 1.024, 1.004, 0.99, 0.982, 0.978, 0.979, 0.981, 0.985, 0.99, 0.994, 0.997, 1, 1.002, 1.003, 1.003, 1.003, 1.003, 1); --spring-pop-d: 700ms;
   }
 }
+
+/* menus (ui/menu.tsx): the sheet rises on the snap spring, the popover grows from its button; transform / opacity only */
+.menu-sheet { animation: menu-up var(--spring-snap-d) var(--spring-snap) backwards; }
+.menu-sheet-out { animation: menu-down .22s cubic-bezier(.4,0,1,1) forwards; }
+.menu-scrim { animation: menu-fade .2s ease-out backwards; }
+.menu-pop { transform-origin: top; animation: menu-pop .18s cubic-bezier(.2,.9,.3,1) backwards; }
+.menu-pop-up { transform-origin: bottom; }
+.menu-out { animation: menu-fade-out .12s ease-in forwards; }
+.menu-chev { transition: transform var(--spring-snap-d) var(--spring-snap); }
+@keyframes menu-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes menu-down { to { transform: translateY(100%); } }
+@keyframes menu-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes menu-fade-out { to { opacity: 0; } }
+@keyframes menu-pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .menu-sheet, .menu-pop, .menu-scrim { animation: menu-fade .12s linear backwards; }
+  .menu-sheet-out, .menu-out { animation: menu-fade-out .12s linear forwards; }
+  .menu-chev { transition: none; }
+}
+/* a filter bar that scrolls fades at its end, so the buttons past the edge read as "more" */
+.filter-bar { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px); mask-image: linear-gradient(to right, transparent 0, #000 24px); }
+[dir="ltr"] .filter-bar { -webkit-mask-image: linear-gradient(to left, transparent 0, #000 24px); mask-image: linear-gradient(to left, transparent 0, #000 24px); }
 /* the segmented control: one pill slides under the chosen option (transform only, like the tab bar's indicator) */
 .seg-ind { transform: translate3d(calc(var(--i) * 100% * var(--dx, 1)), 0, 0); transition: transform var(--spring-snap-d) var(--spring-snap); will-change: transform; }
 [dir="rtl"] .seg-ind { --dx: -1; }

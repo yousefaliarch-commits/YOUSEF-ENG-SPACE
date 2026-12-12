@@ -127,7 +127,7 @@ function Editor({ body: b, set, ctx }: { body: Body; set: (b: Body) => void; ctx
           }}
           render={(r, setR) => (
             <>
-              <Pick items={TYPES} value={r.type} onChange={(type) => setR({ ...r, type })} />
+              <Pick seg items={TYPES} value={r.type} onChange={(type) => setR({ ...r, type })} />
               <Grid2>
                 <TextField label="النقطة" dir="ltr" value={r.pt} onChange={(v) => setR({ ...r, pt: v })} />
                 <NumField label={r.type === "cp" ? "FS مقدمة" : "القراءة"} unit="m" value={r.v} onChange={(v) => setR({ ...r, v })} rule={{ allowNegative: true }} hint="سالب = قامة مقلوبة" />

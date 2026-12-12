@@ -7,6 +7,7 @@ import { NOTIF_CATEGORIES, notifCategory, openTarget } from "../domain/notificat
 import { Empty } from "./chrome";
 import { requestUpdate } from "../native/updater";
 import { FilterChip } from "./primitives";
+import { FilterBar, MenuButton } from "./menu";
 import { bidi } from "./bidi";
 
 // The notification center: unread counters, mark read (one, or a whole category), filter by الوظائف / المجتمع / الدعم / النظام
@@ -28,9 +29,11 @@ export function NotificationsBody({ app }: any) {
   const shown = unreadIn(cat);
   return (
     <div className="space-y-2">
-      <div role="group" aria-label="تصنيف الإشعارات" className="-mx-4 px-4 flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-        {[["all", "الكل"], ...NOTIF_CATEGORIES].map(([id, l]: any) => { const n = unreadIn(id); return <FilterChip key={id} on={cat === id} onClick={() => setCat(id)}>{l}{n > 0 && <span className="ms-1.5 min-w-[18px] h-[18px] px-1 inline-grid place-items-center rounded-full bg-accent text-on-accent font-grotesk text-[10px] font-semibold">{n}</span>}</FilterChip>; })}
-      </div>
+      <FilterBar label="تصنيف الإشعارات">
+        <MenuButton label="التصنيف" title="تصنيف الإشعارات" value={cat === "all" ? null : cat}
+          options={NOTIF_CATEGORIES.map(([id, l]: any) => ({ id, label: l, count: unreadIn(id) || undefined }))}
+          onChange={(v) => setCat(v || "all")} />
+      </FilterBar>
       <div className="flex items-center justify-between gap-2 px-1 mb-1"><div className="flex items-center gap-2"><p className="text-[12px] text-ink-2">{shown ? `${shown} غير مقروء` : "كل شيء مقروء"}</p><FilterChip on={onlyUnread} onClick={() => setOnlyUnread((v) => !v)}>غير المقروء فقط</FilterChip></div>{shown > 0 && <button type="button" onClick={() => app.markAllRead(cat === "all" ? undefined : cat)} className="min-h-8 text-[12px] text-accent hover:underline underline-offset-4">تحديد الكل كمقروء</button>}</div>
       {list.length === 0 && <Empty icon={Bell} title="لا إشعارات هنا" body={onlyUnread ? "كل شيء مقروء." : cat === "all" ? "ستظهر هنا الوظائف المطابقة والردود وتحديثات الدعم." : "لا شيء في هذا القسم الآن."} />}
       <div className="space-y-2 stagger">{list.map((n) => { const Icon = icons[n.kind] || Bell; return (

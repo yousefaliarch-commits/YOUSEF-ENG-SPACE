@@ -33,6 +33,9 @@ import { InflationPanel } from "./inflation-admin";
 import { DirectorySection, TicketsSection } from "./directory-support";
 import * as cloud from "../../backend/cloud";
 import { loadAdmin } from "./cloud-admin";
+import { TitleMenu } from "../../ui/menu";
+import type { LucideIcon } from "lucide-react";
+type AdminSection = [string, string, LucideIcon];
 // =====================================================================
 //  Admin console — moderation queue, members, analytics, content, settings, audit log
 //  It reads and writes the app's own store: a report filed in the app lands here at once, and every decision shows up in the app.
@@ -168,7 +171,15 @@ export function AdminView({ init, openApp }: any) {
       </div>
       <div className="grid md:grid-cols-[200px_minmax(0,1fr)] gap-4 md:gap-6">
         <nav aria-label="أقسام لوحة الإدارة" className="md:sticky md:top-20 self-start min-w-0">
-          <ul className="flex md:flex-col gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-1">{ADMIN_SECTIONS.map(([id, l, I]: any) => { const on = section === id; return (
+          {/* phone: the title is the switcher (11 sections never fit one row); wider screens keep the side list */}
+          <div className="md:hidden">
+            <TitleMenu title="أقسام الإدارة" value={section} onChange={(id) => A.go(id)}
+              options={["overview", "queue", "verify", "images", "support", "content", "directory", "users", "analytics", "settings", "audit"]
+                .map((sid) => (ADMIN_SECTIONS as unknown as AdminSection[]).find((x) => x[0] === sid))
+                .filter((x): x is AdminSection => !!x)
+                .map(([id, l, I]) => ({ id, label: l, icon: I, count: id === "queue" && openCount > 0 ? openCount : id === "verify" && verifyCount > 0 ? verifyCount : undefined, group: ["queue", "verify", "images", "support"].includes(id) ? "يحتاج قرارًا" : ["content", "directory", "users"].includes(id) ? "المحتوى والأعضاء" : id === "overview" ? undefined : "النظام" }))} />
+          </div>
+          <ul className="hidden md:flex md:flex-col gap-1.5 md:mx-0 md:px-0 pb-1">{ADMIN_SECTIONS.map(([id, l, I]: any) => { const on = section === id; return (
             <li key={id} className="shrink-0"><button type="button" aria-current={on ? "page" : undefined} onClick={() => A.go(id)} className={`press w-full inline-flex items-center gap-2.5 h-10 px-3 rounded-xl border text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${on ? "bg-wash border-accent/30 text-ink" : "border-transparent text-ink-2 hover:text-ink hover:bg-elevated/60"}`}><I size={16} className={on ? "text-accent" : ""} /><span className="whitespace-nowrap">{l}</span>{id === "queue" && openCount > 0 && <span className="ms-auto min-w-[20px] h-5 px-1.5 grid place-items-center rounded-full bg-bad text-white font-grotesk text-[10.5px] font-semibold">{openCount}</span>}{id === "verify" && verifyCount > 0 && <span className="ms-auto min-w-[20px] h-5 px-1.5 grid place-items-center rounded-full bg-warn text-white font-grotesk text-[10.5px] font-semibold">{verifyCount}</span>}</button></li>); })}</ul>
         </nav>
         <div key={section} className="min-w-0 screen-tab">{body}</div>

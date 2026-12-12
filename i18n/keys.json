@@ -36,8 +36,8 @@
  },
  "النظام": {
   "k": "s",
-  "p": "app/AppView.tsx,domain/moderation.ts,domain/notifications.ts,features/tools/mep/sprinkler.tsx,native/push.ts",
-  "n": 7
+  "p": "app/AppView.tsx,domain/moderation.ts,domain/notifications.ts,features/admin/AdminView.tsx,features/tools/mep/sprinkler.tsx,native/push.ts",
+  "n": 8
  },
  "العضو": {
   "k": "s",
@@ -11599,6 +11599,21 @@
   "p": "features/admin/AdminView.tsx",
   "n": 2
  },
+ "أقسام الإدارة": {
+  "k": "s",
+  "p": "features/admin/AdminView.tsx",
+  "n": 2
+ },
+ "يحتاج قرارًا": {
+  "k": "s",
+  "p": "features/admin/AdminView.tsx",
+  "n": 1
+ },
+ "المحتوى والأعضاء": {
+  "k": "s",
+  "p": "features/admin/AdminView.tsx",
+  "n": 1
+ },
  "الأعضاء المسجّلون": {
   "k": "s",
   "p": "features/admin/AdminView.tsx",
@@ -11868,8 +11883,8 @@
  },
  "الكل": {
   "k": "s",
-  "p": "features/admin/AdminView.tsx,features/admin/directory-support.tsx,features/tabs/tabs.tsx,features/tools/register.tsx,tools/palette.ts,ui/notifications.tsx",
-  "n": 10
+  "p": "features/admin/AdminView.tsx,features/admin/directory-support.tsx,features/tabs/tabs.tsx,features/tools/register.tsx,tools/palette.ts",
+  "n": 8
  },
  "كل الأنواع": {
   "k": "s",
@@ -12316,13 +12331,13 @@
  },
  "التخصص": {
   "k": "s",
-  "p": "features/admin/AdminView.tsx,features/stack/stack.tsx,features/tools/office/rfi.tsx",
-  "n": 5
+  "p": "features/admin/AdminView.tsx,features/stack/stack.tsx,features/tabs/tabs.tsx,features/tools/office/rfi.tsx",
+  "n": 13
  },
  "المحافظة": {
   "k": "s",
-  "p": "features/admin/AdminView.tsx",
-  "n": 3
+  "p": "features/admin/AdminView.tsx,ui/chrome.tsx",
+  "n": 7
  },
  "الانضمام": {
   "k": "s",
@@ -13106,8 +13121,8 @@
  },
  "إغلاق": {
   "k": "s",
-  "p": "features/admin/AdminView.tsx,features/sheets/sheets.tsx,features/tools/site/permit.tsx,lib/media.tsx,ui/chrome.tsx,ui/kit.tsx,ui/moderation.tsx,ui/update-banner.tsx",
-  "n": 20
+  "p": "features/admin/AdminView.tsx,features/sheets/sheets.tsx,features/tools/site/permit.tsx,lib/media.tsx,ui/chrome.tsx,ui/kit.tsx,ui/menu.tsx,ui/moderation.tsx,ui/update-banner.tsx",
+  "n": 24
  },
  "النشر في {0}": {
   "k": "t",
@@ -13395,7 +13410,7 @@
  },
  "لا نتائج": {
   "k": "s",
-  "p": "features/admin/directory-support.tsx,features/tabs/tabs.tsx,ui/chrome.tsx",
+  "p": "features/admin/directory-support.tsx,features/tabs/tabs.tsx,ui/menu.tsx",
   "n": 5
  },
  "جرّب اسمًا أو بريدًا آخر.": {
@@ -14908,8 +14923,8 @@
  },
  "الخبرة": {
   "k": "s",
-  "p": "features/cv/extract.ts,features/sheets/sheets.tsx,features/stack/stack.tsx",
-  "n": 4
+  "p": "features/cv/extract.ts,features/sheets/sheets.tsx,features/stack/stack.tsx,features/tabs/tabs.tsx",
+  "n": 6
  },
  "الخبرات العملية": {
   "k": "s",
@@ -16970,8 +16985,8 @@
  },
  "الفئة": {
   "k": "x",
-  "p": "features/qaqc/qaqc.tsx,features/stack/stack.tsx,features/tools/office/boq-ui.tsx,features/tools/office/ipc.tsx,features/tools/office/vo.tsx",
-  "n": 9
+  "p": "features/qaqc/qaqc.tsx,features/stack/stack.tsx,features/tabs/tabs.tsx,features/tools/office/boq-ui.tsx,features/tools/office/ipc.tsx,features/tools/office/vo.tsx",
+  "n": 11
  },
  "نطاق القائمة (اختياري)": {
   "k": "x",
@@ -17101,7 +17116,7 @@
  "المشروع": {
   "k": "s",
   "p": "features/qaqc/qaqc.tsx,features/tools/host.tsx",
-  "n": 4
+  "n": 7
  },
  "المنطقة / الدور": {
   "k": "s",
@@ -17881,8 +17896,8 @@
  },
  "سنوات الخبرة": {
   "k": "x",
-  "p": "features/sheets/sheets.tsx,features/stack/stack.tsx,lib/helpers.tsx",
-  "n": 6
+  "p": "features/sheets/sheets.tsx,features/stack/stack.tsx,features/tabs/tabs.tsx,lib/helpers.tsx",
+  "n": 8
  },
  "نستخدم هذا لوضع رقمك في المقارنة الصحيحة. في الخطوة الأخيرة تختار: علنًا باسمك أو مجهولًا.": {
   "k": "x",
@@ -17896,8 +17911,8 @@
  },
  "المسار": {
   "k": "x",
-  "p": "features/sheets/sheets.tsx,features/stack/stack.tsx,lib/helpers.tsx",
-  "n": 5
+  "p": "features/sheets/sheets.tsx,features/stack/stack.tsx,features/tabs/tabs.tsx,lib/helpers.tsx",
+  "n": 13
  },
  "نوع الجهة": {
   "k": "x",
@@ -21419,8 +21434,8 @@
  },
  "التصنيف": {
   "k": "x",
-  "p": "features/support/support.tsx",
-  "n": 1
+  "p": "features/support/support.tsx,ui/notifications.tsx",
+  "n": 3
  },
  "الموضوع": {
   "k": "x",
@@ -21927,20 +21942,35 @@
   "n": 1,
   "x": "gx(p.gender, \"تختار\", \"تختارين\")"
  },
+ "المصدر": {
+  "k": "s",
+  "p": "features/tabs/tabs.tsx,features/tools/survey/level-book.tsx",
+  "n": 3
+ },
+ "اعرض منشورات": {
+  "k": "s",
+  "p": "features/tabs/tabs.tsx",
+  "n": 2
+ },
  "مهندسون موثّقون": {
-  "k": "x",
+  "k": "s",
   "p": "features/tabs/tabs.tsx",
   "n": 1
  },
  "جهات العمل": {
-  "k": "x",
+  "k": "s",
   "p": "features/tabs/tabs.tsx",
   "n": 1
  },
- "ترتيب": {
-  "k": "x",
+ "غرفك": {
+  "k": "s",
   "p": "features/tabs/tabs.tsx",
-  "n": 3
+  "n": 1
+ },
+ "الترتيب": {
+  "k": "s",
+  "p": "features/tabs/tabs.tsx",
+  "n": 12
  },
  "لا أسئلة بلا إجابة": {
   "k": "s",
@@ -22015,25 +22045,20 @@
   "n": 1,
   "x": "Object.keys(app.saved).filter((k) => k.startsWith(\"job:\") && app.saved[k]).length ? ` (${Object.keys(app.saved).filter((k) => k.startsWith(\"job:\") && app.saved["
  },
- "كل التخصّصات": {
-  "k": "x",
-  "p": "features/tabs/tabs.tsx",
-  "n": 1
- },
- "كل المسارات": {
-  "k": "x",
-  "p": "features/tabs/tabs.tsx",
-  "n": 1
- },
- "كل المسميات": {
-  "k": "x",
-  "p": "features/tabs/tabs.tsx",
-  "n": 1
- },
- "كل المناطق": {
-  "k": "x",
+ "المسمى": {
+  "k": "s",
   "p": "features/tabs/tabs.tsx",
   "n": 2
+ },
+ "المسمى الوظيفي": {
+  "k": "s",
+  "p": "features/tabs/tabs.tsx",
+  "n": 2
+ },
+ "المنطقة": {
+  "k": "s",
+  "p": "features/tabs/tabs.tsx,features/tools/site/toolbox.tsx",
+  "n": 11
  },
  "{0} وظيفة{1}": {
   "k": "r",
@@ -22133,10 +22158,10 @@
   "p": "features/tabs/tabs.tsx",
   "n": 2
  },
- "كل الفئات": {
-  "k": "x",
+ "فئة الشركة": {
+  "k": "s",
   "p": "features/tabs/tabs.tsx",
-  "n": 1
+  "n": 2
  },
  "الأكثر تقارير": {
   "k": "s",
@@ -24419,8 +24444,8 @@
   "p": "features/tools/host.tsx",
   "n": 2
  },
- "بدون مشروع (GEN)": {
-  "k": "x",
+ "بدون مشروع": {
+  "k": "s",
   "p": "features/tools/host.tsx",
   "n": 1
  },
@@ -29213,11 +29238,6 @@
   "p": "features/tools/site/toolbox.tsx",
   "n": 3
  },
- "المنطقة": {
-  "k": "s",
-  "p": "features/tools/site/toolbox.tsx",
-  "n": 3
- },
  "مهام اليوم ومخاطرها": {
   "k": "s",
   "p": "features/tools/site/toolbox.tsx",
@@ -29679,11 +29699,6 @@
   "n": 1
  },
  "الجهاز": {
-  "k": "s",
-  "p": "features/tools/survey/level-book.tsx",
-  "n": 1
- },
- "المصدر": {
   "k": "s",
   "p": "features/tools/survey/level-book.tsx",
   "n": 1
@@ -30697,6 +30712,11 @@
   "n": 1,
   "x": "v.n | v.len"
  },
+ "الصنعة": {
+  "k": "s",
+  "p": "features/tools/trade/trade.tsx",
+  "n": 4
+ },
  "قيم يندر تغييرها — عدّلها حسب موقعك وخاماتك": {
   "k": "s",
   "p": "features/tools/trade/trade.tsx",
@@ -31246,8 +31266,8 @@
  },
  "كل": {
   "k": "s",
-  "p": "lib/search.ts,ui/chrome.tsx",
-  "n": 2
+  "p": "lib/search.ts",
+  "n": 1
  },
  "اي": {
   "k": "s",
@@ -32789,29 +32809,38 @@
   "n": 1,
   "x": "app.unread"
  },
- "المدينة / المركز / الحي في": {
-  "k": "x",
+ "مدن جديدة": {
+  "k": "s",
   "p": "ui/chrome.tsx",
   "n": 1
  },
- "المدينة / المركز / الحي في {0} {1}": {
-  "k": "r",
+ "مناطق مشروعات": {
+  "k": "s",
   "p": "ui/chrome.tsx",
-  "n": 1,
-  "x": "govName(g) | EL <Num className=\"text-ink-3\">({citiesOf(g).length})</Num>"
+  "n": 1
+ },
+ "مدن": {
+  "k": "s",
+  "p": "ui/chrome.tsx",
+  "n": 1
+ },
+ "مراكز": {
+  "k": "s",
+  "p": "ui/chrome.tsx",
+  "n": 1
+ },
+ "أحياء": {
+  "k": "s",
+  "p": "ui/chrome.tsx",
+  "n": 1
  },
  "كل {0}": {
-  "k": "e",
+  "k": "t",
   "p": "ui/chrome.tsx",
   "n": 1,
   "x": "govName(g)"
  },
- "ابحث عن مدينة أو مركز": {
-  "k": "s",
-  "p": "ui/chrome.tsx",
-  "n": 2
- },
- "بحث عن مدينة": {
+ "المدينة / المركز / الحي": {
   "k": "s",
   "p": "ui/chrome.tsx",
   "n": 2
@@ -33425,6 +33454,31 @@
   "p": "ui/kit.tsx",
   "n": 1
  },
+ "ابحث": {
+  "k": "x",
+  "p": "ui/menu.tsx",
+  "n": 3
+ },
+ "مسح": {
+  "k": "x",
+  "p": "ui/menu.tsx",
+  "n": 2
+ },
+ "عرض النتائج": {
+  "k": "x",
+  "p": "ui/menu.tsx",
+  "n": 1
+ },
+ "اختر": {
+  "k": "s",
+  "p": "ui/menu.tsx",
+  "n": 1
+ },
+ "الفلاتر": {
+  "k": "s",
+  "p": "ui/menu.tsx",
+  "n": 1
+ },
  "أُخفي {0} مؤقتًا بعد بلاغات من عدة أعضاء — ينتظر مراجعة المشرفين.": {
   "k": "t",
   "p": "ui/moderation.tsx",
@@ -33591,7 +33645,7 @@
  "تصنيف الإشعارات": {
   "k": "s",
   "p": "ui/notifications.tsx",
-  "n": 2
+  "n": 4
  },
  "{0} غير مقروء": {
   "k": "t",

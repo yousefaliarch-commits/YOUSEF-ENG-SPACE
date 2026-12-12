@@ -11,6 +11,7 @@ import { numInputProblem, type NumInputRule } from "../lib/num-input";
 import { FilterChip, Num } from "./primitives";
 import { RollNumber } from "./roll";
 import { portalHost } from "./portal";
+import { MenuField } from "./menu";
 import type { DrawPage, TraceStep } from "../doc/model";
 
 // ---- inputs ----
@@ -86,8 +87,9 @@ export function AreaField({ label, value, onChange, placeholder, rows = 3 }: { l
 // scrollable row of chips. Both are buttons with aria-pressed, so tests and assistive tech see the same thing.
 export const isSegmented = (items: [string, string][]) => items.length >= 2 && items.length <= 3 && items.reduce((n, [, l]) => n + l.length, 0) <= 36;
 
-export function Pick<T extends string>({ label, items, value, onChange }: { label?: string; items: [T, string][]; value: T; onChange: (v: T) => void }) {
-  if (isSegmented(items)) {
+// `seg` keeps a short choice that is set on every row (a levelling reading's BS / IS / FS / CP) one tap away, even past 3 options
+export function Pick<T extends string>({ label, items, value, onChange, seg = false }: { label?: string; items: [T, string][]; value: T; onChange: (v: T) => void; seg?: boolean }) {
+  if (seg || isSegmented(items)) {
     const i = Math.max(0, items.findIndex(([id]) => id === value));
     return (
       <div>
@@ -101,16 +103,9 @@ export function Pick<T extends string>({ label, items, value, onChange }: { labe
       </div>
     );
   }
-  return (
-    <div>
-      {label && <span className="block text-[12px] text-ink-2 mb-1.5">{label}</span>}
-      <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">
-        {items.map(([id, l]) => (
-          <FilterChip key={id} on={value === id} onClick={() => onChange(id)}>{l}</FilterChip>
-        ))}
-      </div>
-    </div>
-  );
+  // more than three options (or long ones): a menu field — the chosen value stays visible, the list opens stacked
+  // (design review 2026-12: a sideways chip row hid options off-screen, and sometimes the chosen one)
+  return <MenuField label={label} title={label} options={items.map(([id, l]) => ({ id, label: l }))} value={value} onChange={onChange} />;
 }
 
 export function Check({ label, on, onChange }: { label: string; on: boolean; onChange: (v: boolean) => void }) {

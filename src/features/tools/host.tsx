@@ -29,6 +29,7 @@ import { TOOL_MODULES, type ToolModule } from "./module";
 import { REGISTER_OF, RegisterView } from "./register";
 import { DocSettings, IssueDialog } from "./doc-settings";
 import { tr } from "../../i18n/i18n";
+import { MenuField } from "../../ui/menu";
 import { SaveAsTemplate, TemplateShelf } from "./templates";
 import { DOCNO_DEFAULT, DOCNO_PRESETS, applyDocControls, controlsForHash, defaultSign, docNoPatternProblem, formatDocNo, nextRev, withRevision } from "../../data/doc-controls";
 import { SIGN_LABEL, nextDocNo, projectFor, snapOf } from "./spec";
@@ -551,13 +552,9 @@ export function ToolDocScreen({ app, id }: { app: any; id: string }) {
             <span className="block text-[12px] text-ink-2 mb-1">التاريخ</span>
             <input type="date" dir="ltr" value={doc.dateIso} readOnly={readOnly} onChange={(e) => !readOnly && update({ ...doc, dateIso: e.target.value || today() })} className="w-full h-12 px-3 rounded-xl bg-canvas border border-line-2 font-grotesk text-[15px]" />
           </label>
-          <label className="block">
-            <span className="block text-[12px] text-ink-2 mb-1">المشروع</span>
-            <select value={doc.projectId || ""} disabled={readOnly} onChange={(e) => update({ ...doc, projectId: e.target.value || null })} className="w-full h-12 px-3 rounded-xl bg-canvas border border-line-2 text-[14px]">
-              <option value="">بدون مشروع (GEN)</option>
-              {projects.filter((p) => !p.deleted).map((p) => <option key={p.id} value={p.id}>{p.code} · {p.name}</option>)}
-            </select>
-          </label>
+          <MenuField label="المشروع" title="المشروع" disabled={readOnly} value={doc.projectId || ""}
+            options={[{ id: "", label: "بدون مشروع", hint: "GEN" }, ...projects.filter((p) => !p.deleted).map((p) => ({ id: p.id, label: p.name, hint: p.code }))]}
+            onChange={(id) => update({ ...doc, projectId: id || null })} />
         </div>
         <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-surface border border-line">
           <span className="text-[12.5px]">

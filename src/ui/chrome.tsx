@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { company, room } from "../data/companies";
 import { GOVS, KIND, REGIONS, TABS, citiesOf, gov, govName } from "../data/geo";
+import { MenuField } from "./menu";
 import { authorOf, pickAuthor } from "../domain/identity";
 import { FX, canVerifyRole, genderOf, roleOf, roleTitle, verifiedLabel } from "../domain/taxonomy";
 import { LANGUAGE_POLICY, detectContact, screenLanguage } from "../domain/text-guard";
@@ -165,21 +166,18 @@ export function Sheet({ title, onClose, children, tall = false }: any) {
 }
 
 
-// Region → governorate → city / markaz / district picker (27 governorates, every city and markaz)
+// Region → governorate → city / markaz / district picker (27 governorates, every city and markaz).
+// Two menu fields (design review 2026-12): the governorate list is grouped by region, the city list by kind (new cities,
+// project zones, cities, markaz, districts); both search, Arabic normalised. «كل <المحافظة>» is the city field's first row.
+const KIND_GROUP: Record<string, string> = { new: "مدن جديدة", zone: "مناطق مشروعات", city: "مدن", markaz: "مراكز", district: "أحياء" };
 export function GovPicker({ gov: g, city, onChange, compact = false }: any) {
-  const [region, setRegion] = useState<any>(() => gov(g)[2]); const [q, setQ] = useState<any>("");
-  const govs = GOVS.filter((x) => x[2] === region); const cities = citiesOf(g).filter((c) => !q || c[1].includes(q));
+  const govOptions = GOVS.map(([id, l, r]: any) => ({ id, label: l, group: (REGIONS.find((x: any) => x[0] === r) || [, ""])[1] }));
+  const all = "__all";
+  const cityOptions = [{ id: all, label: `كل ${govName(g)}` }, ...citiesOf(g).map(([id, l, kind]: any) => ({ id, label: l, group: KIND_GROUP[kind] || KIND[kind] }))];
   return (
-    <div className="space-y-2">
-      <div className="-mx-5 px-5 flex gap-1.5 overflow-x-auto no-scrollbar">{REGIONS.map(([id, l]: any) => <FilterChip key={id} on={region === id} onClick={() => { setRegion(id); const first = GOVS.find((x) => x[2] === id); if (first && gov(g)[2] !== id) onChange(first[0], null); }}>{l}</FilterChip>)}</div>
-      <div className="-mx-5 px-5 flex gap-1.5 overflow-x-auto no-scrollbar">{govs.map(([id, l]: any) => <FilterChip key={id} on={g === id} onClick={() => { onChange(id, null); setQ(""); }}><MapPin size={12} />{l}</FilterChip>)}</div>
-      {!compact && (
-        <div className="p-3 rounded-xl bg-canvas/60 border border-line">
-          <div className="flex items-center justify-between gap-2 mb-2"><span className="text-[11.5px] text-ink-2">المدينة / المركز / الحي في {govName(g)} <Num className="text-ink-3">({citiesOf(g).length})</Num></span>{city && <button type="button" onClick={() => onChange(g, null)} className="text-[11px] text-accent hover:underline underline-offset-4">كل {govName(g)}</button>}</div>
-          {citiesOf(g).length > 10 && <label className="flex items-center gap-2 h-9 px-3 mb-2 rounded-lg bg-surface border border-line-2 focus-within:ring-2 focus-within:ring-accent"><Search size={13} className="text-ink-3 shrink-0" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن مدينة أو مركز" aria-label="بحث عن مدينة" className="w-full min-w-0 bg-transparent text-[12.5px] placeholder:text-ink-4 focus:outline-none" /></label>}
-          <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto scroll-area">{cities.map(([id, l, kind]: any) => <button key={id} type="button" aria-pressed={city === id} onClick={() => onChange(g, id)} className={`inline-flex items-center gap-1 min-h-8 px-2.5 rounded-full border text-[11.5px] transition-colors ${city === id ? "bg-wash border-accent/40 text-ink" : "bg-surface border-line-2 text-ink-2 hover:text-ink"}`}>{l}<span className="text-[9.5px] text-ink-4">{KIND[kind]}</span></button>)}{cities.length === 0 && <span className="text-[11.5px] text-ink-3">لا نتائج</span>}</div>
-        </div>
-      )}
+    <div className={compact ? "" : "grid grid-cols-1 gap-3"}>
+      <MenuField label="المحافظة" title="المحافظة" value={g} options={govOptions} onChange={(id) => onChange(id, null)} />
+      {!compact && <MenuField label="المدينة / المركز / الحي" title={govName(g)} value={city || all} options={cityOptions} onChange={(id) => onChange(g, id === all ? null : id)} />}
     </div>
   );
 }
