@@ -43,10 +43,11 @@ const softAs = async (page: import("@playwright/test").Page, hash: string, theme
   await demoAs(page, "engineer", {}, hash);
 };
 
-test("soft states: a chip is raised, a chosen chip is pressed in, and a press swaps raised → inset while the finger is down", async ({ page }) => {
-  await softAs(page, "#app/community");
-  const off = page.locator('button.hit44[aria-pressed="false"]').first();
-  const on = page.locator('button.hit44[aria-pressed="true"]').first();
+test("soft states: a filter button is raised, one holding a value is pressed in, and a press swaps raised → inset while the finger is down", async ({ page }) => {
+  // the filter chips became menu buttons (design review 2026-12): same depth language, data-active instead of aria-pressed
+  await softAs(page, "#app/jobs");
+  const off = page.locator('button.menu-trg[data-active="false"]').first();
+  const on = page.locator('button.menu-trg[data-active="true"]').first();
   expect(await off.evaluate((el) => getComputedStyle(el).boxShadow)).not.toContain("inset");
   expect(await on.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("inset");
   const box = await off.boundingBox();

@@ -51,7 +51,7 @@ test("IPC: a certificate's summary, its live workbook, and the next certificate 
   const item = page.locator("[data-row='0']").first();
   await item.getByLabel("رقم البند").fill("2.1");
   await item.getByLabel("بيان الأعمال").fill("خرسانة مسلحة");
-  await item.getByLabel("الفئة").fill("4500");
+  await item.getByLabel("سعر الوحدة").fill("4500");
   await item.getByLabel("كمية العقد").fill("2000");
   await item.getByLabel("الكمية السابقة").fill("800");
   await item.getByLabel("كمية الفترة").fill("400");

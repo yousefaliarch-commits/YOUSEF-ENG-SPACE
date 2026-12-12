@@ -91,7 +91,12 @@ test("admin console fits a phone (demo staff)", async ({ page }) => {
   const btn = page.getByRole("button", { name: "لوحة الإدارة" }).first(); test.skip(!(await btn.count()), "demo persona has no console entry");
   await btn.click(); await settle(page, 1200);
   const sections = ["نظرة عامة", "البلاغات", "المحتوى", "طلبات التوثيق", "دليل الأعضاء", "تذاكر الدعم", "سجل التدقيق", "التحليلات", "الإعدادات"];
-  for (const s of sections) { const b = page.getByRole("button", { name: new RegExp(s) }).first(); if (await b.count()) { await b.click(); await settle(page, 700); await noCrash(page, errs, `admin/${s}`); await noOverflow(page, `admin/${s}`); } }
+  // on a phone the sections are a title menu (design review 2026-12); every section opens from it
+  for (const s of sections) {
+    await page.locator("button.menu-title").first().click(); await settle(page, 500);
+    await page.getByRole("option", { name: new RegExp(s) }).first().click(); await settle(page, 700);
+    await noCrash(page, errs, `admin/${s}`); await noOverflow(page, `admin/${s}`);
+  }
 });
 
 test("settings footer: the demo says it is a demo", async ({ page }) => {
