@@ -30,8 +30,11 @@ for (const key of ["moderator", "admin"]) {
     const errs = watch(page); await page.setViewportSize({ width: 320, height: 700 }); /* small phones and enlarged system text: long lines (e-mails, role · city · date) only overflow here */ await signIn(page, key, true);
     await page.getByRole("button", { name: "لوحة الإدارة" }).first().click(); await settle(page, 1500);
     for (const s of ["نظرة عامة", "البلاغات", "المحتوى", "طلبات التوثيق", "دليل الأعضاء", "تذاكر الدعم", "سجل التدقيق", "التحليلات", "الإعدادات"]) {
-      const b = page.getByRole("button", { name: new RegExp(s) }).first(); if (!(await b.count())) continue;
-      await b.click(); await settle(page, 800); await noCrash(page, errs, `${key}/${s}`); await noOverflow(page, `${key}/${s}`); await noClipped(page, `${key}/${s}`);
+      // on a phone the sections are a title menu (design review 2026-12)
+      await page.locator("button.menu-title").first().click(); await settle(page, 500);
+      const o = page.getByRole("option", { name: new RegExp(s) }).first();
+      if (!(await o.count())) { await page.keyboard.press("Escape"); await settle(page, 300); continue; }
+      await o.click(); await settle(page, 800); await noCrash(page, errs, `${key}/${s}`); await noOverflow(page, `${key}/${s}`); await noClipped(page, `${key}/${s}`);
     }
   });
 }

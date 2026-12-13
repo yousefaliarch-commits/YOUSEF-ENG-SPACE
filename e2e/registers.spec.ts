@@ -82,7 +82,9 @@ test("variation order: additions minus omissions, the engineer's approval, and t
   await settle(page, 500);
   // 40 × 4,500 − 120 × 650 = 180,000 − 78,000 = 102,000
   await expect(page.locator("[data-tool-result=hero]")).toContainText("102,000.00");
-  await page.getByRole("button", { name: "معتمد", exact: true }).click();
+  // the status is a menu field now (5 options): open it, pick «معتمد»
+  await page.getByRole("button", { name: "الحالة" }).first().click(); await settle(page, 400);
+  await page.getByRole("option", { name: "معتمد", exact: true }).click(); await settle(page, 400);
   await page.getByLabel("القيمة المعتمدة").fill("95000");
   await settle(page, 600);
   await issue(page);

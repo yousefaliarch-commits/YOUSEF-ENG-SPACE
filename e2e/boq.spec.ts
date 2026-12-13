@@ -67,7 +67,9 @@ test("take-off → certificate: measured 180 m³ on item 2.2, 120 already certif
   await page.goto("/?backend=demo&n=2#app/tooldoc/qto:new");
   await page.locator("[data-tour=tabbar]").waitFor({ timeout: 20_000 });
   const line = page.locator("[data-row='0']").first();
-  await line.getByRole("button", { name: "خرسانة", exact: true }).click();
+  // the work type is a menu field now (12 options)
+  await line.locator("button.menu-field").first().click(); await settle(page, 400);
+  await page.getByRole("option", { name: "خرسانة", exact: true }).click(); await settle(page, 400);
   await line.getByLabel("البيان", { exact: true }).fill("سقف الدور الثالث");
   await line.locator("[data-qto-boq]").fill("2.2");
   await line.getByLabel("الطول").fill("10");

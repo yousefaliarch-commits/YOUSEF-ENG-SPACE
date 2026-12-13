@@ -89,7 +89,8 @@ export const isSegmented = (items: [string, string][]) => items.length >= 2 && i
 
 // `seg` keeps a short choice that is set on every row (a levelling reading's BS / IS / FS / CP) one tap away, even past 3 options
 export function Pick<T extends string>({ label, items, value, onChange, seg = false }: { label?: string; items: [T, string][]; value: T; onChange: (v: T) => void; seg?: boolean }) {
-  if (seg || isSegmented(items)) {
+  // a single option stays a plain button (a one-row menu would be a detour)
+  if (seg || items.length === 1 || isSegmented(items)) {
     const i = Math.max(0, items.findIndex(([id]) => id === value));
     return (
       <div>
