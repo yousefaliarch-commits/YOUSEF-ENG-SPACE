@@ -14,6 +14,8 @@
 import { readFileSync } from "node:fs";
 
 const MARKET = JSON.parse(readFileSync(new URL("./sample-market.json", import.meta.url), "utf8"));
+// tool documents, projects and inspections for test.civil (built by scripts/seed/sample-tools.ts with the app's own modules)
+const TOOLS = JSON.parse(readFileSync(new URL("./sample-tools.json", import.meta.url), "utf8"));
 const DOMAIN = "engspace.test";
 const PREFIX = "sample.";
 const DAY = 86400000;
@@ -33,6 +35,32 @@ delete from public.jobs where id in (select item_id from private.authorship wher
 delete from public.raise_reports where id in (select item_id from private.authorship where kind = 'raise_reports' and account_id in (select id from _sample_ids));
 delete from auth.users where id in (select id from _sample_ids);
 drop table _sample_ids;
+
+-- the sample tool documents on ${TOOLS.account}: only ids that start with dsmpl / smpl- / qc-smpl, nothing the member made.
+-- Documents leave their shard and get a tombstone in toolIndex (so a phone that still holds them deletes them instead of
+-- uploading them again); sample projects become deleted projects; sample inspections leave the list.
+do $$
+declare civ uuid := (select id from auth.users where email = '${TOOLS.account}');
+begin
+  if civ is null then return; end if;
+  insert into public.member_state (account_id, key, value, updated_at)
+  values (civ, 'toolIndex', jsonb_build_object('v', 1, 'tombs', '[]'::jsonb), now())
+  on conflict (account_id, key) do nothing;
+  update public.member_state set updated_at = now(), value = jsonb_set(coalesce(value, '{}'::jsonb), '{tombs}',
+    coalesce((select jsonb_agg(t) from jsonb_array_elements(coalesce(value -> 'tombs', '[]'::jsonb)) t where t ->> 'id' not like 'dsmpl%'), '[]'::jsonb)
+    || coalesce((select jsonb_agg(jsonb_build_object('id', d ->> 'id', 'kind', d ->> 'kind', 'deleted', true, 'at', (extract(epoch from now()) * 1000)::bigint))
+       from public.member_state s, jsonb_array_elements(coalesce(s.value -> 'docs', '[]'::jsonb)) d
+       where s.account_id = civ and s.key like 'toolShelf%' and d ->> 'id' like 'dsmpl%'), '[]'::jsonb))
+  where account_id = civ and key = 'toolIndex';
+  update public.member_state set updated_at = now(), value = jsonb_set(value, '{docs}',
+    coalesce((select jsonb_agg(d) from jsonb_array_elements(value -> 'docs') d where d ->> 'id' not like 'dsmpl%'), '[]'::jsonb))
+  where account_id = civ and key like 'toolShelf%' and jsonb_typeof(value -> 'docs') = 'array';
+  update public.member_state set updated_at = now(), value = coalesce((select jsonb_agg(case when p ->> 'id' like 'smpl-%'
+      then p || jsonb_build_object('deleted', true, 'at', (extract(epoch from now()) * 1000)::bigint) else p end) from jsonb_array_elements(value) p), '[]'::jsonb)
+  where account_id = civ and key = 'siteProjects' and jsonb_typeof(value) = 'array';
+  update public.member_state set updated_at = now(), value = coalesce((select jsonb_agg(x) from jsonb_array_elements(value) x where x ->> 'id' not like 'qc-smpl%'), '[]'::jsonb)
+  where account_id = civ and key = 'inspections' and jsonb_typeof(value) = 'array';
+end $$;
 `;
 
 if (process.argv.includes("--remove")) {
@@ -432,11 +460,38 @@ from public.support_tickets t where t.account_id = ${q(a.id)};`);
 }
 
 asNobody();
+
+// ---- the tool documents on test.civil: the removal above left tombstones for the sample ids; take those back out, then file
+// each document in its shard, the projects in siteProjects (replacing the deleted copies) and the inspections at the top
+{
+  sql(`do $$
+declare civ uuid := (select id from auth.users where email = '${TOOLS.account}');
+begin
+  if civ is null then raise notice 'no ${TOOLS.account}: tool samples skipped'; return; end if;
+  update public.member_state set value = jsonb_set(value, '{tombs}',
+    coalesce((select jsonb_agg(t) from jsonb_array_elements(coalesce(value -> 'tombs', '[]'::jsonb)) t where t ->> 'id' not like 'dsmpl%'), '[]'::jsonb)), updated_at = now()
+  where account_id = civ and key = 'toolIndex';`);
+  for (const [shard, docs] of Object.entries(TOOLS.shards)) {
+    sql(`  insert into public.member_state (account_id, key, value, updated_at) values (civ, ${q(shard)}, jsonb_build_object('v', 1, 'docs', ${j(docs)}), now())
+  on conflict (account_id, key) do update set updated_at = now(),
+    value = jsonb_set(coalesce(public.member_state.value, '{}'::jsonb), '{docs}', coalesce(public.member_state.value -> 'docs', '[]'::jsonb) || ${j(docs)});`);
+  }
+  sql(`  insert into public.member_state (account_id, key, value, updated_at) values (civ, 'siteProjects', ${j(TOOLS.projects)}, now())
+  on conflict (account_id, key) do update set updated_at = now(), value =
+    coalesce((select jsonb_agg(p) from jsonb_array_elements(case when jsonb_typeof(public.member_state.value) = 'array' then public.member_state.value else '[]'::jsonb end) p
+      where p ->> 'id' not like 'smpl-%'), '[]'::jsonb) || ${j(TOOLS.projects)};
+  insert into public.member_state (account_id, key, value, updated_at) values (civ, 'inspections', ${j(TOOLS.inspections)}, now())
+  on conflict (account_id, key) do update set updated_at = now(), value = ${j(TOOLS.inspections)} ||
+    coalesce((select jsonb_agg(x) from jsonb_array_elements(case when jsonb_typeof(public.member_state.value) = 'array' then public.member_state.value else '[]'::jsonb end) x
+      where x ->> 'id' not like 'qc-smpl%'), '[]'::jsonb);
+end $$;`);
+}
+
 for (const [t, g] of QUIET) sql(`alter table ${t} enable trigger ${g};`);
 sql("commit;");
 
 // summary on stderr (the SQL goes to stdout)
-const cnt = { accounts: people.length, engineers: engineers.length, shares: shares.length, reviews: reviewers.length, jobs: JOBS.length, posts: POSTS.length };
+const cnt = { toolDocs: TOOLS.ids.length, accounts: people.length, engineers: engineers.length, shares: shares.length, reviews: reviewers.length, jobs: JOBS.length, posts: POSTS.length };
 process.stderr.write(`sample data: ${JSON.stringify(cnt)}\n`);
 process.stdout.write(out.join("\n") + "\n");
 
