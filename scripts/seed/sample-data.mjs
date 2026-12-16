@@ -290,6 +290,13 @@ const other = (not) => {
   while (not.includes(p));
   return p;
 };
+// one member's reaction: agree XOR disagree (the table's check), at least one switch on
+const reaction = (disagreeRate) => {
+  const dis = rnd() < disagreeRate;
+  const ag = !dis && rnd() < 0.65;
+  const use = rnd() < 0.6 || (!ag && !dis);
+  return [ag, dis, use];
+};
 const POSTS = [
   { who: () => pick(byDisc("civil").filter((p) => p.band === "3-5")), type: "question",
     body: "عرض عليّ مكتب فني في مشروع بالعاصمة الإدارية بـ 17,000 صافي عند 4 سنين خبرة، وأنا حاليًا موقع بـ 14,500. الفرق يستاهل ولا الموقع أحسن للخبرة؟",
@@ -370,13 +377,15 @@ POSTS.forEach((d, i) => {
   for (let k = 0; k < fans; k++) {
     const who = other([author]);
     as(who);
-    sql(`insert into public.reactions (account_id, kind, item_id, agree, disagree, useful) values (${q(who.id)}, 'posts', ${q(id)}, ${rnd() < 0.6}, ${rnd() < 0.06}, ${rnd() < 0.7}) on conflict do nothing;`);
+    const [ag, dis, use] = reaction(0.06);
+    sql(`insert into public.reactions (account_id, kind, item_id, agree, disagree, useful) values (${q(who.id)}, 'posts', ${q(id)}, ${ag}, ${dis}, ${use}) on conflict do nothing;`);
   }
   for (const cid of commentIds) {
     for (let k = 0; k < between(0, 6); k++) {
       const who = other([]);
       as(who);
-      sql(`insert into public.reactions (account_id, kind, item_id, agree, disagree, useful) values (${q(who.id)}, 'comments', ${q(cid)}, ${rnd() < 0.7}, false, ${rnd() < 0.5}) on conflict do nothing;`);
+      const [ag, dis, use] = reaction(0);
+      sql(`insert into public.reactions (account_id, kind, item_id, agree, disagree, useful) values (${q(who.id)}, 'comments', ${q(cid)}, ${ag}, ${dis}, ${use}) on conflict do nothing;`);
     }
   }
   // ballots on polls (option index) and on «take it or not» votes (0 = yes, 1 = no)
