@@ -1,0 +1,69 @@
+# Sample data for reviewing the live app (scripts/seed/sample-data.mjs): ~94 accounts sample.NN@engspace.test (no password — nobody
+# can sign in) and everything they write — salaries, raises, company reviews, jobs, posts, replies, reactions, polls, a ticket, a report.
+# One switch: action "seed" (re-creates it all; never doubles) or "remove" (deletes every item they wrote, then the accounts).
+# Runs as ONE transaction through the Supabase Management API with the existing SUPABASE_ACCESS_TOKEN secret: a failure writes nothing.
+# Run it: Actions → Sample data → Run workflow (once this file is on main), or push to the branch ops/sample-data (seed) /
+# ops/sample-data-remove (remove). Remove it before a public launch.
+name: Sample data
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "seed (create / re-create) or remove (delete all sample data)"
+        required: true
+        default: seed
+        type: choice
+        options: [seed, remove]
+  push:
+    branches: [ops/sample-data, ops/sample-data-remove]
+permissions:
+  contents: read
+concurrency:
+  group: sample-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_REF: cyziykbqldtxyquqvvkr
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      ACTION: ${{ github.event_name == 'workflow_dispatch' && inputs.action || (github.ref_name == 'ops/sample-data-remove' && 'remove' || 'seed') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the SQL
+        run: |
+          if [ "$ACTION" = remove ]; then node scripts/seed/sample-data.mjs --remove > sample.sql; else node scripts/seed/sample-data.mjs > sample.sql; fi
+          wc -c sample.sql
+      - name: Run it (one transaction)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const body = JSON.stringify({ query: fs.readFileSync("sample.sql", "utf8") });
+            fetch(`https://api.supabase.com/v1/projects/${process.env.PROJECT_REF}/database/query`, {
+              method: "POST",
+              headers: { authorization: `Bearer ${process.env.SUPABASE_ACCESS_TOKEN}`, "content-type": "application/json" },
+              body,
+            }).then(async (r) => {
+              const t = await r.text();
+              console.log(r.status, t.slice(0, 2000));
+              if (!r.ok) process.exit(1);
+            });
+          '
+      - name: Count what is there now
+        run: |
+          node -e '
+            const q = `select json_build_object(
+              $$accounts$$, (select count(*) from auth.users where email like $$sample.%@engspace.test$$),
+              $$all_shares$$, (select count(*) from public.salary_shares), $$all_posts$$, (select count(*) from public.posts),
+              $$all_jobs$$, (select count(*) from public.jobs), $$all_reviews$$, (select count(*) from public.company_reviews),
+              $$disabled_triggers$$, (select count(*) from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_namespace n on n.oid = c.relnamespace
+                where n.nspname = $$public$$ and t.tgenabled = $$D$$)) as counts`;
+            fetch(`https://api.supabase.com/v1/projects/${process.env.PROJECT_REF}/database/query`, {
+              method: "POST",
+              headers: { authorization: `Bearer ${process.env.SUPABASE_ACCESS_TOKEN}`, "content-type": "application/json" },
+              body: JSON.stringify({ query: q }),
+            }).then(async (r) => console.log(r.status, await r.text()));
+          '
